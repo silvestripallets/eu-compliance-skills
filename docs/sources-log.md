@@ -97,3 +97,19 @@ A second agent re-opened every source above on 2026-12-13 and compared each row 
 | `conlegno-fitok-page`, `conai-cac-when` | claim reworded | the claims stated the consortium's role and who owes the contribution as fact; they now say these are the consortium's own statements |
 | `epr-conai` pointers | Rilegno title written with an escaped pipe, as in the CSV | the table showed a slash instead of the pipe in the page title |
 | guides, questionnaire, preset | wording | premises stated as fact without a pointer were turned into questions or given the article they come from (for example: Article 22 PPWR is no longer cited for contact details on the product, which Article 15 covers; Article 223 of the Italian code is no longer said to name a wood consortium) |
+
+## AI Act guide (2026-12-17)
+
+Every retrieval in this section is dated 2026-12-17. The rows are in `plugins/ai-act/sources.csv`, all INFERRED. Pages were downloaded with a plain client and every excerpt was checked to be present in the saved page before hashing, with the normalisation described under "Method".
+
+Article titles, Annex III and the three definitions come from the consolidated text of Regulation (EU) 2024/1689 named in the rows (CELEX 02024R1689-20260727). Only the start of the definition of 'AI system' is quoted. The title of the act comes from the text as published, and the title of the amending act from the Official Journal. Only the title of Article 113 is quoted, not its body, which carries dates.
+
+| URL (all HTTP 200) | Used for |
+|---|---|
+| https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727 | article and annex titles, definitions |
+| https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689 | title of the act as published |
+| https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744 | title of the amending act |
+| the Commission pages under https://digital-strategy.ec.europa.eu/en/ named in the rows, and https://ai-act-service-desk.ec.europa.eu/en | page headings |
+| https://www.normattiva.it/ (the per-article URLs in the rows) | headings of Law no. 132 of 2025, Art. 11 and 20, and of Legislative Decree no. 152 of 1997, Art. 1-bis |
+
+Not attempted: a national pointer for any country other than Italy, the implementing and delegated acts under the AI Act, standards, the Italian decrees adopted under Law no. 132 of 2025, and pointers into the Italian-language text of the acts (`README.it.md` links it). The EUR-Lex page for the act listed two consolidated versions, 02024R1689-20240712 and 02024R1689-20260727; the second is the one cited.

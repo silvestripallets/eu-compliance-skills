@@ -10,11 +10,11 @@ Prepared as version 0.1.0, dated 2026-12-17. Not yet tagged. When the tag is cre
 
 - Eleven core method skills in `core/skills/`: `fact-states`, `source-first`, `draft-gate`, `human-release`, `append-only-registers`, `locked-texts`, `counterparty-dossier`, `open-items`, `ask-only-what-they-know`, `technical-file-by-family`, `profile-intake`.
 - Stdlib-only Python scripts in `core/scripts/` (Python 3.9+), each with `--help` and a `--selftest` that plants defects: facts check, draft gate, hash-chained registers, locked-text manifests, counterparty dossiers, open-items check, profile check, CSV adapter, send-blocking hook for Claude Code.
-- Four regime guides as plugins, method only and without dated legal conclusions: `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai`. Each has article pointers, operator questions, evidence checklists and a `sources.csv` in which every row is INFERRED.
+- Five regime guides as plugins, method only and without dated legal conclusions: `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai`, `ai-act` (the EU AI Act, for a firm that uses AI tools). Each has article pointers, operator questions, evidence checklists and a `sources.csv` in which every row is INFERRED.
 - Presets (`wood-pallet`, `_skeleton`), the profile questionnaire and schema, and one CSV adapter example.
 - Fictional example data in `examples/synthetic/`.
 - Tests (pytest) with must-fail cases for every gate, a privacy scan, and CI for Linux and Windows on Python 3.9 and 3.13, plus gitleaks and a weekly freshness job.
-- Claude Code marketplace manifest with the plugins `core`, `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai`.
+- Claude Code marketplace manifest with the plugins `core`, `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai`, `ai-act`.
 - Project documents: README (English and Italian), licences (Apache-2.0 for code, CC-BY-4.0 for content), CONTRIBUTING, SECURITY, AGENTS, and `docs/` pages on limits, installation and validation.
 - Optional voice file for outgoing e-mail: `core/scripts/voice_file.py` (`check`, `approve`), a model in `profile/outbound-voice.template.md`, a fictional example with its register and head in `examples/synthetic/`, and an optional `--voice` group on `draft_gate.py`. The file describes tone only; approval is a named person, per language, with a 90-day expiry. It checks text drafts. It does not stop a message from being sent from a mail program or an ERP, and it does not check attachments. Whether this goes into 0.1.0 or the release after it is the owner's decision; the proposal is the release after.
 - `core/scripts/precommit_check.py` and `hooks/git/pre-commit`: private-data patterns on staged changes and on the history, author addresses that must be noreply addresses (`--history`), and gitleaks when installed.

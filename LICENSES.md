@@ -43,7 +43,7 @@ The `license` field in a plugin manifest holds a single value and cannot express
 
 The texts of EU and Italian legislation are **linked, never copied**. Only the Official Journal of the European Union is authentic for EU legislation; EUR-Lex pages, consolidated versions, Normattiva and every other site are tools for reading it. The regime guides give article pointers and links so that you read the official text yourself.
 
-The only passages of third-party texts stored in this repository are the short excerpts in `plugins/*/sources.csv` (article titles, headings, and in a few rows one definition sentence or one annex row). They exist so that a pointer can be hashed and re-checked. They remain the texts of their publishers and are not licensed by this project. Do not read them as a substitute for the act.
+The only passages of third-party texts stored in this repository are short excerpts in `plugins/*/sources.csv`, repeated in the guides' skill and reference files (article titles, headings, and in a few rows one definition sentence or one annex row). They exist so that a pointer can be hashed and re-checked. They remain the texts of their publishers and are not licensed by this project. Do not read them as a substitute for the act.
 
 ### Third-party software
 

@@ -4,7 +4,7 @@
     "name": "eu-compliance-skills contributors"
   },
   "metadata": {
-    "description": "A method for AI agents that handle EU compliance files (PPWR, EUDR, ISPM 15, packaging EPR): sourced facts, expiring evidence, gated drafts, human release. Not legal advice."
+    "description": "A method for AI agents that handle EU compliance files (PPWR, EUDR, ISPM 15, packaging EPR, AI Act): sourced facts, expiring evidence, gated drafts, human release. Not legal advice."
   },
   "plugins": [
     {
@@ -39,6 +39,13 @@
       "name": "epr-conai",
       "source": "./plugins/epr-conai",
       "description": "Where to read on Italian packaging EPR and the CONAI contribution: pointers, operator questions, evidence checklists.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ai-act",
+      "source": "./plugins/ai-act",
+      "description": "Where to read in Regulation (EU) 2024/1689 (AI Act) for a firm that uses AI tools: pointers, operator questions, evidence checklists. No dated legal conclusions.",
       "version": "0.1.0",
       "license": "Apache-2.0"
     }

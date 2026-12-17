@@ -23,7 +23,7 @@ It is **not legal advice**. v0.1 ships **no dated legal conclusions** (no applic
 ```
 core/skills/<skill>/SKILL.md      method skills
 core/scripts/*.py                 Python 3.9+, stdlib only
-plugins/<regime>/skills/<skill>/SKILL.md   regime guides (ppwr, eudr, ispm15-fitok, epr-conai)
+plugins/<regime>/skills/<skill>/SKILL.md   regime guides (ppwr, eudr, ispm15-fitok, epr-conai, ai-act)
 presets/<preset>/                 data scaffolding only (no conclusions)
 profile/                          questionnaire + schema + sample profile
 adapters/csv/                     the only adapter in v0.1

@@ -1,20 +1,24 @@
 # eu-compliance-skills
 
-Skills and small scripts that give an AI agent a method for running an EU compliance file: every fact has a source, claims expire, drafts are checked before anyone calls them ready, and a person releases whatever leaves the company. It starts with packaging (PPWR), deforestation due diligence (EUDR), wood packaging marking (ISPM 15 / FITOK) and Italian packaging EPR and the CONAI contribution.
+Skills and small scripts that give an AI agent a method for running an EU compliance file: every fact has a source, claims expire, drafts are checked before anyone calls them ready, and a person releases whatever leaves the company. It starts with packaging (PPWR), deforestation due diligence (EUDR), wood packaging marking (ISPM 15 / FITOK) and Italian packaging EPR and the CONAI contribution. A fifth guide covers the EU AI Act, for a firm that uses AI tools for this or any other work.
 
 Italian version: [README.it.md](README.it.md). Version 0.1.0, not yet tagged. Not legal advice.
 
 ## Who it is for
 
-Manufacturers and primary-sector firms in Italy and the EU that already use an AI agent (Claude Code or a similar tool) for compliance paperwork: supplier declarations, customer questionnaires, technical files, registers. Someone in the firm owns the file and signs off. The repo gives that person's agent a fixed way of working, so the same mistakes do not come back every week.
+Manufacturers and primary-sector firms in Italy and the EU that already use an AI agent (Claude Code or a similar tool) for compliance paperwork: supplier declarations, customer questionnaires, technical files, registers. Someone in the firm owns the file and signs off. The repo gives that person's agent a fixed way of working, so that mistakes already known are easier to catch.
 
 ## What it is not
 
 - It is not legal advice and does not replace a lawyer, a consultant or the authority.
 - Version 0.1 contains no dated legal conclusions: no application dates, thresholds or sanctions, and no verdict on whether a regime covers your product. The regime guides say where to read, what to ask and what evidence to collect. The answers come from the official text, read by a person.
 - It does not decide scope for you. A guide never says "this applies to you" or "this does not".
-- It does not cover the EU AI Act. A firm that uses an AI agent for its paperwork may have duties of its own under [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), as amended by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng). Whether it does, and which, is for the firm to read in the official text and for a lawyer to confirm. Version 0.1 has no guide for it.
+- It does not tell you whether the EU AI Act concerns your firm. A firm that uses an AI agent for its paperwork may have duties of its own under [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), which has since been [amended](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng). The `ai-act` guide says where to read, what to ask and what to record. Whether there are duties, and which, is for the firm to read in the official text and for a lawyer to confirm.
 - It does not send, sign or declare anything. [docs/LIMITS.md](docs/LIMITS.md) lists everything it cannot do.
+
+## No warranty, and who checks
+
+This is free material, given as it is. Its text and code were written with an AI agent. The authors do not warrant that it is correct, complete, current or fit for your case. The pointers were collected by an AI agent and no person has verified them. Before you rely on anything, a person in your firm reads the official text and decides. To the extent the law allows, the authors are not liable for loss arising from the use of this repository. This does not limit liability for wilful misconduct or gross negligence, or any other liability that the law does not allow to be excluded.
 
 ## Failure modes it targets
 
@@ -78,7 +82,7 @@ The last line is what the check prints after the edit. Before the edit it prints
 /plugin install core@eu-compliance-skills
 ```
 
-Add a regime guide when you need one: `ppwr`, `eudr`, `ispm15-fitok` or `epr-conai`, for example `/plugin install ppwr@eu-compliance-skills`.
+Add a regime guide when you need one: `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai` or `ai-act`, for example `/plugin install ppwr@eu-compliance-skills`.
 
 The skills call the scripts by the path `core/scripts/...`. Clone this repository, or copy `core/scripts/` into your project, so those commands resolve. The hook needs one more step: [hooks/README.md](hooks/README.md).
 
@@ -163,7 +167,7 @@ These runs document behaviour on synthetic cases. They do not show that your own
 
 ## Status and roadmap
 
-Version 0.1.0 is method only: eleven core skills, four regime guides with article pointers (all INFERRED, none verified by a person), a wood-pallet preset, a profile questionnaire, one CSV adapter, printable HTML templates for reports and requests (`templates/`) and the scripts.
+Version 0.1.0 is method only: eleven core skills, five regime guides with article pointers (all INFERRED, none verified by a person), a wood-pallet preset, a profile questionnaire, one CSV adapter, printable HTML templates for reports and requests (`templates/`) and the scripts.
 
 - v0.2: a pilot with outside companies, and a memo of verified claims before any dated calendar is published. A date, a threshold or a scope statement enters the repo only as a VERIFIED fact with a person's name on it.
 - Later: an MCP server or API, only if there is real demand. 0.1 has none.

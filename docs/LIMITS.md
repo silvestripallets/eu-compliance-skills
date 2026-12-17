@@ -74,9 +74,9 @@ A plain list. Read it before you rely on anything here.
 
 ## Scope of coverage
 
-- Four regimes, at pointer level only: PPWR, EUDR, ISPM 15 and the Italian FITOK regime, Italian packaging EPR and the CONAI contribution. Other regimes, other member states and sector rules are not covered.
+- Five regimes, at pointer level only: PPWR, EUDR, ISPM 15 and the Italian FITOK regime, Italian packaging EPR and the CONAI contribution, the EU AI Act. Other regimes, other member states and sector rules are not covered.
 - The guides assume a manufacturer or primary-sector firm in Italy or the EU. A firm outside the EU, or one with a different role in the chain, needs the questions in the guides answered first, and may find the checklists incomplete.
-- The EU AI Act is not covered. A firm that uses an AI agent to run its compliance file may have duties of its own as a user of an AI system under [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), as amended by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng). The skills do not say whether it does or which ones; that is read in the official text by a person and confirmed by a lawyer. A guide for it may come after 0.1, as a fifth regime, if the owner decides so.
+- The AI Act guide is written for a firm that uses AI tools. It has no pointers for providers of AI models or for the conformity work on high-risk systems, and its only national pointers are Italian. It does not classify a tool or a use. Pointers to amended articles come from a consolidated text on EUR-Lex, which is a documentation tool; the authentic texts are those in the Official Journal.
 - One CSV adapter. No connector to an ERP, mail system or document store, and no MCP server in 0.1.
 
 ## Validation

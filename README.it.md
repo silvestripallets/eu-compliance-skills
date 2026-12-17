@@ -1,20 +1,24 @@
 # eu-compliance-skills
 
-Skill e piccoli script che danno a un agente AI un metodo per seguire una pratica di conformità UE: ogni fatto ha una fonte, le affermazioni scadono, le bozze vengono controllate prima che qualcuno le dichiari pronte e ciò che esce dall'azienda lo rilascia una persona. Si parte da imballaggi (PPWR), due diligence sulla deforestazione (EUDR), marchio sugli imballaggi in legno (ISPM 15 / FITOK) e, per l'Italia, EPR degli imballaggi e contributo CONAI.
+Skill e piccoli script che danno a un agente AI un metodo per seguire una pratica di conformità UE: ogni fatto ha una fonte, le affermazioni scadono, le bozze vengono controllate prima che qualcuno le dichiari pronte e ciò che esce dall'azienda lo rilascia una persona. Si parte da imballaggi (PPWR), due diligence sulla deforestazione (EUDR), marchio sugli imballaggi in legno (ISPM 15 / FITOK) e, per l'Italia, EPR degli imballaggi e contributo CONAI. Una quinta guida riguarda l'AI Act dell'UE, per un'azienda che usa strumenti di AI in queste pratiche o in altri lavori.
 
 Versione inglese: [README.md](README.md). Versione 0.1.0, non ancora taggata. Non è consulenza legale.
 
 ## A chi serve
 
-Alle aziende manifatturiere e alle imprese del settore primario, in Italia e nell'UE, che usano già un agente AI (Claude Code o strumenti simili) per le pratiche di conformità: dichiarazioni dei fornitori, questionari dei clienti, fascicoli tecnici, registri. In azienda c'è una persona che segue la pratica e firma. Il repository dà all'agente di quella persona un modo di lavorare fisso, perché gli stessi errori non tornino ogni settimana.
+Alle aziende manifatturiere e alle imprese del settore primario, in Italia e nell'UE, che usano già un agente AI (Claude Code o strumenti simili) per le pratiche di conformità: dichiarazioni dei fornitori, questionari dei clienti, fascicoli tecnici, registri. In azienda c'è una persona che segue la pratica e firma. Il repository dà all'agente di quella persona un modo di lavorare fisso, perché gli errori già noti si intercettino più facilmente.
 
 ## Che cosa non è
 
 - Non è consulenza legale e non sostituisce un avvocato, un consulente o l'autorità competente.
 - La versione 0.1 non contiene conclusioni legali datate: niente date di applicazione, soglie o sanzioni, e nessun giudizio sul fatto che un regime riguardi il vostro prodotto. Le guide dicono dove leggere, che cosa chiedere e quali prove raccogliere. Le risposte stanno nel testo ufficiale, letto da una persona.
 - Non decide l'ambito di applicazione al posto vostro. Una guida non scrive mai "questo vi riguarda" né "questo non vi riguarda".
-- Non copre l'AI Act dell'UE. Un'azienda che usa un agente AI per le sue pratiche può avere obblighi propri in base al [Regolamento (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita), modificato dal [Regolamento (UE) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/ita). Se li ha, e quali, lo legge l'azienda nel testo ufficiale e lo conferma un legale. La versione 0.1 non ha una guida per questo.
+- Non vi dice se l'AI Act dell'UE riguarda la vostra azienda. Un'azienda che usa un agente AI per le sue pratiche può avere obblighi propri in base al [Regolamento (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/ita), che nel frattempo è stato [modificato](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/ita). La guida `ai-act` dice dove leggere, che cosa chiedere e che cosa registrare. Se ci sono obblighi, e quali, lo legge l'azienda nel testo ufficiale e lo conferma un legale.
 - Non invia, non firma e non dichiara nulla. Tutto quello che non sa fare è elencato in [docs/LIMITS.md](docs/LIMITS.md) (in inglese).
+
+## Nessuna garanzia, e chi controlla
+
+È materiale gratuito, dato così com'è. Testi e codice sono stati scritti con un agente AI. Gli autori non garantiscono che sia corretto, completo, aggiornato o adatto al vostro caso. I rimandi sono stati raccolti da un agente AI e nessuna persona li ha verificati. Prima di farvi affidamento, una persona della vostra azienda legge il testo ufficiale e decide. Nei limiti consentiti dalla legge, gli autori non rispondono dei danni derivanti dall'uso di questo repository. Restano ferme la responsabilità per dolo o colpa grave e ogni altra responsabilità che la legge non permette di escludere.
 
 ## I difetti che affronta
 
@@ -78,7 +82,7 @@ L'ultima riga è ciò che il controllo stampa dopo la modifica. Prima della modi
 /plugin install core@eu-compliance-skills
 ```
 
-Quando serve, aggiungete una guida di regime: `ppwr`, `eudr`, `ispm15-fitok` oppure `epr-conai`, per esempio `/plugin install ppwr@eu-compliance-skills`.
+Quando serve, aggiungete una guida di regime: `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai` oppure `ai-act`, per esempio `/plugin install ppwr@eu-compliance-skills`.
 
 Le skill richiamano gli script con il percorso `core/scripts/...`. Clonate il repository, oppure copiate `core/scripts/` nel vostro progetto, così i comandi funzionano. Per l'hook serve un passaggio in più: [hooks/README.md](hooks/README.md).
 
@@ -163,7 +167,7 @@ Queste esecuzioni documentano il comportamento su casi sintetici. Non dimostrano
 
 ## Stato e prossimi passi
 
-La versione 0.1.0 è solo metodo: undici skill di base, quattro guide di regime con rimandi agli articoli (tutti INFERRED, nessuno verificato da una persona), un preset per i pallet in legno, il questionario del profilo, un adattatore CSV, modelli HTML stampabili per rapporti e richieste (`templates/`) e gli script.
+La versione 0.1.0 è solo metodo: undici skill di base, cinque guide di regime con rimandi agli articoli (tutti INFERRED, nessuno verificato da una persona), un preset per i pallet in legno, il questionario del profilo, un adattatore CSV, modelli HTML stampabili per rapporti e richieste (`templates/`) e gli script.
 
 - v0.2: un pilota con aziende esterne e una nota di affermazioni verificate prima di pubblicare qualsiasi calendario con date. Una data, una soglia o una conclusione sull'ambito entra nel repository solo come fatto VERIFIED con il nome di una persona.
 - Più avanti: un server MCP o un'API, solo se c'è una richiesta reale. La 0.1 non ne ha.

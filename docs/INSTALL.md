@@ -18,6 +18,7 @@ Regime guides are separate plugins. Install the ones you need:
 /plugin install eudr@eu-compliance-skills
 /plugin install ispm15-fitok@eu-compliance-skills
 /plugin install epr-conai@eu-compliance-skills
+/plugin install ai-act@eu-compliance-skills
 ```
 
 The skills run the scripts with commands such as `python core/scripts/draft_gate.py ...`, relative to the root of your project. A plugin install does not put `core/scripts/` into your project. Clone the repository, or copy the folder `core/scripts/` into your project at the same relative path, or change the commands. The skills are written for the first.
