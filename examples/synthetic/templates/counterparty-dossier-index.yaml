@@ -1,0 +1,9 @@
+# Synthetic data for templates/counterparty-dossier-index.html. Fictional counterparty.
+doc_ref: DOS-ACME-001-002
+date_prepared: 2026-12-13
+prepared_by: A. Sample
+release_state: DRAFT, not released
+counterparty_name: Example Timber Supplies Ltd
+counterparty_ref: ACME-001
+counterparty_role: supplier of sawn softwood boards
+manifest_check: dossier.py verify on 2026-12-13 found all 5 files unchanged

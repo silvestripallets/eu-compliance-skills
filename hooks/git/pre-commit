@@ -1,0 +1,12 @@
+#!/bin/sh
+# Git pre-commit hook for the maintainers of this repository.
+# Looks for real data (addresses, paths, bank and tax numbers, telephone numbers, your local
+# private/denylist.txt) and secrets in what is about to be committed. It reads; it changes nothing.
+#
+# Install:   git config core.hooksPath hooks/git
+# Or copy it to .git/hooks/pre-commit. It needs Python 3.9+ and, optionally, gitleaks.
+# Before a first push also run:   python core/scripts/precommit_check.py --history
+root="$(git rev-parse --show-toplevel)" || exit 2
+py=python3
+command -v python3 >/dev/null 2>&1 || py=python
+exec "$py" "$root/core/scripts/precommit_check.py" --staged --gitleaks

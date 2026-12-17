@@ -1,0 +1,22 @@
+From: compliance@example.com
+To: buyer@example.net
+Cc: info@example.com
+Bcc: John Buyer
+Subject: Rev. 2 - Product data for pallet ACME-001
+
+Dear [MISSING],
+
+TODO: check the dimensions before sending.
+
+Pallet ACME-001 is compliant with the specification.
+Il prodotto e' conforme ai requisiti.
+The treatment is probably heat treatment [fact:ACME-003-TREAT], so our
+pallet is in conformity with the standard [fact:ACME-003-TREAT].
+
+The full declaration is in preparation and we will send it as soon as
+possible. Stiamo preparando anche la scheda tecnica, vi invieremo tutto a
+breve. The drawing is attached; see also {{drawing_name}}.
+
+Revision 01 replaces the earlier text. XXX
+
+Attached: acme-001-drawing.pdf, declaration_Rev_01.pdf

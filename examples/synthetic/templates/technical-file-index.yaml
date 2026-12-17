@@ -1,0 +1,13 @@
+# Synthetic data for templates/technical-file-index.html. Fictional product family.
+doc_ref: TFI-FAM-01-003
+date_prepared: 2026-12-10
+prepared_by: A. Sample
+release_state: DRAFT, not released
+family_code: FAM-01
+family_name: four-way entry wooden pallets, 1200 x 800 mm
+product_codes:
+  - ACME-P-120
+  - ACME-P-121
+  - ACME-P-122
+index_version: 3, replaces version 2 of 2026-11-02
+open_items_ref: OI-2026-12

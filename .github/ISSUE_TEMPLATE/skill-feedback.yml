@@ -1,0 +1,42 @@
+name: Skill feedback
+description: A skill gave a wrong, unclear or missing instruction, or one of its steps worked well and should stay.
+title: "Skill: <skill name> - <short description>"
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An agent may have drafted this text for you. Read it before you open it. Use fictional examples only (`example.com`, `ACME-001`). Never paste a real draft, register, dossier, supplier or customer name. For a wrong or stale legal source use the form "Wrong or stale source" instead.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: core/skills/draft-gate/SKILL.md
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback
+      options:
+        - An instruction is wrong
+        - An instruction is unclear or missing
+        - A step worked well and should stay
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you would change
+      description: Say which step, what the agent did, and what you expected. Keep it short.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A fictional example
+      description: The smallest fictional input that shows the point.
+      render: text
+    validations:
+      required: false

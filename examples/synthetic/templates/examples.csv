@@ -1,0 +1,8 @@
+template,data,rows,brand,options,output
+templates/supplier-evidence-request.html,supplier-evidence-request.yaml,items=supplier-evidence-request.items.csv,brand.synthetic.yaml,,supplier-evidence-request.example.html
+templates/it/supplier-evidence-request.html,supplier-evidence-request.it.yaml,items=supplier-evidence-request.it.items.csv,brand.synthetic.yaml,,supplier-evidence-request.it.example.html
+templates/technical-file-index.html,technical-file-index.yaml,documents=technical-file-index.documents.csv,brand.synthetic.yaml,,technical-file-index.example.html
+templates/open-items-report.html,open-items-report.yaml,items=open-items-report.items.csv,brand.synthetic.yaml,,open-items-report.example.html
+templates/counterparty-dossier-index.html,counterparty-dossier-index.yaml,files=counterparty-dossier-index.files.csv,brand.synthetic.yaml,,counterparty-dossier-index.example.html
+templates/sources-register.html,sources-register.yaml,facts=sources-register.facts.csv,brand.synthetic.yaml,--allow-extra-columns,sources-register.example.html
+templates/daily-report.html,daily-report.yaml,closed=daily-report.closed.csv questions=daily-report.questions.csv,brand.synthetic.yaml,,daily-report.example.html

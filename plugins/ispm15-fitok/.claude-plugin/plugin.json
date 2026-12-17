@@ -1,0 +1,9 @@
+{
+  "name": "ispm15-fitok",
+  "version": "0.1.0",
+  "description": "Where-to-read guide for ISPM 15 wood packaging marking, the EU plant health articles on wood packaging material and the Italian FITOK / operator registration regime. No dated legal conclusions.",
+  "author": {
+    "name": "eu-compliance-skills contributors"
+  },
+  "license": "Apache-2.0"
+}

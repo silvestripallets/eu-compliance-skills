@@ -1,0 +1,8 @@
+id,claim,status,source_url,locator,excerpt,excerpt_sha256,last_verified,verified_by,volatile,publishable
+ACME-001-MAT,Pallet ACME-001 is made of untreated pine boards,VERIFIED,https://example.com/specs/acme-001,Section 2 (Materials),Pallet ACME-001 is made of untreated pine boards.,406d46180c9d484694b40fa41eebf1af5db528b215ac522fffe2615e80d0e210,2026-11-20,Jane Example,no,yes
+ACME-001-DIM,Pallet ACME-001 measures 1200 x 800 mm,VERIFIED,https://example.com/specs/acme-001,Section 3 (Dimensions),Nominal size: 1200 mm x 800 mm.,3cbe1d452c6c2e7fe55ff3c6758f6e4a61ddeaf00bcf31ae0c54a2e4aa02615d,2026-11-20,Jane Example,no,yes
+ES1-CONF,Pallet ACME-001 is compliant with Example Specification ES-1,VERIFIED,https://example.org/standards/es-1,Clause 4.2,Pallets built to drawing ACME-001 satisfy the requirements of Example Specification ES-1.,c7f733de6cc2100331ddfd6aa3e1d338beffe2167c78da13811db895063332bc,2026-11-25,Jane Example,no,yes
+ACME-002-LEAD,Standard lead time for ACME-002 is 10 working days,VERIFIED,https://example.com/price-list,Table 1,Standard lead time ACME-002: 10 working days.,790cce1d6afed7f76dbebbdc0bd77e70a4181cbc3c9daedb2a663ba36d951211,2026-12-01,Sam Sample,yes,yes
+ACME-003-TREAT,ACME-003 is probably heat treated,INFERRED,,,,,,,no,no
+ACME-004-ORIGIN,,MISSING,,,,,,,no,no
+ACME-005-INTERNAL,Internal margin target for ACME-005 is reviewed yearly,VERIFIED,https://example.com/internal/policy,Section 1,Margin targets are reviewed once per year.,8a52778e0cf847f049bdf908be9d45ec2ed35d1ef2c1da36f68aa60be60978a0,2026-11-10,Sam Sample,no,no

@@ -1,0 +1,4 @@
+id,claim,status,source_url,locator,excerpt,excerpt_sha256,last_verified,verified_by,volatile,publishable
+F-001,Example Pallets Ltd holds an active heat-treatment licence,VERIFIED,https://example.com/registry/example-pallets,Entry 1,Example Pallets Ltd - heat treatment licence ACME-001 - status: active,68ca6ad406dcdcb8cb268802d18c9af03f253f6b16e2920fe69a1a06ba4840a9,2026-01-15,A. Reviewer,yes,yes
+F-002,Supplier declaration covers product ACME-001 only,INFERRED,https://example.com/supplier/declaration.pdf,page 1,Supplier declaration dated 2026-01-10 covers product ACME-001 only,,,,no,no
+F-003,,MISSING,,,,,,,no,no

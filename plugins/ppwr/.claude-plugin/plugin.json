@@ -1,0 +1,9 @@
+{
+  "name": "ppwr",
+  "version": "0.1.0",
+  "description": "Where-to-read guide for the EU packaging regulation, Regulation (EU) 2025/40 (PPWR): article pointers, operator questions and evidence checklists. No dated legal conclusions.",
+  "author": {
+    "name": "eu-compliance-skills contributors"
+  },
+  "license": "Apache-2.0"
+}

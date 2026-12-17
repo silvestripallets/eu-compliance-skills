@@ -1,0 +1,4 @@
+id,item,owner,next_step,due,status
+I-0001,Reading note for supplier declaration ACME-001,A. Reviewer,Write note and register the document row,2026-02-03,open
+I-0002,Customer asks for lot link for order ORD-0001,B. Manager,Ask the supplier for the lot number on the delivery note,2026-02-05,waiting
+I-0003,Choose advisors for the role question on product ACME-002,A. Reviewer,Decide between the two shortlisted advisors,2026-01-30,open

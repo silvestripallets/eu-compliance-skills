@@ -1,0 +1,14 @@
+To: buyer@example.org
+Subject: Re: Product ACME-001 - heat treatment evidence
+
+Dear Ms Buyer,
+
+You asked for evidence of heat treatment for product ACME-001.
+Example Pallets Ltd holds an active heat-treatment licence [fact:F-001].
+Attached: licence-extract-ACME-001.txt
+
+The lot-to-delivery link for order ORD-0001 is not recorded on our side.
+Could you send the lot number printed on the delivery note for that order?
+
+Kind regards
+Example Pallets Ltd, compliance team

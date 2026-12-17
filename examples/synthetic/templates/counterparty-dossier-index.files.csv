@@ -1,0 +1,6 @@
+path,sha256,added_on,direction,note
+received/product-sheet-B22-B25.txt,9144805a090ee5eb5d0b04bc63532aec955813e4a7c519ec4cc5e0a3a8599509,2026-12-13,received,reading note in processed/
+received/delivery-notes-2026-lots-1-12.txt,fa8b592210242ac14fec51edb2a827cf8811fe59a2973eef1505b21973c4f766,2026-12-13,received,
+processed/reading-note-product-sheet.md,13f0e3470cc6b751cf3eaf463dc5d920fce63b52425c74bde4d920a98954cb49,2026-12-13,processed,
+processed/supplier-master-extract.csv,a1e46cb171a18af0b5d2a980f7facc9c8bd658a6aaf8a0a670fd034b467fa67b,2026-12-13,processed,
+sent/REQ-2026-009.txt,8d94b7300df3cc80e4f46bcfe9bd42e8e781e3da6273cd02e41de34585d9a1e0,2026-12-13,sent,released by B. Example

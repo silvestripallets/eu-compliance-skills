@@ -1,0 +1,11 @@
+To: buyer@example.org
+Cc: internal-box@example.com
+Subject: Re: Product ACME-001
+
+Dear Ms Buyer,
+
+Our product is fully compliant. The declaration is in preparation and we will send it as soon as ready.
+Revision 2 replaces the declaration dated last month. TODO add lot numbers.
+
+Kind regards
+Example Pallets Ltd

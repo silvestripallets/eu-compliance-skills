@@ -1,0 +1,12 @@
+# Synthetic data for templates/supplier-evidence-request.html. Fictional names only.
+doc_ref: REQ-2026-014
+date_prepared: 2026-12-11
+prepared_by: A. Sample, compliance office
+release_state: DRAFT, not released
+supplier_name: Example Timber Supplies Ltd
+supplier_ref: ACME-001
+supplier_contact_role: Quality manager
+products_concerned: sawn softwood boards for pallet decks, item codes ACME-001-B22 and ACME-001-B25
+reply_by: 2027-01-15
+reply_to: compliance@example.com
+already_read: your public product sheet, the public register entry for your treatment site, and our own purchase orders and delivery notes for 2026

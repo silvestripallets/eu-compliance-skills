@@ -1,0 +1,30 @@
+# Empty preset template. Copy this folder, rename it, fill it in.
+# Data scaffolding only: no conclusions about scope, dates or thresholds.
+# Restricted YAML subset: key value pairs and one-level lists only; list items contain no colon.
+name: your-preset-name
+version: 0.1.0
+verdicts: none
+note: Describe the sector in one sentence.
+
+families:
+  - family-one
+  - family-two
+
+guides_family_one:
+  - guide-name
+
+guides_family_two:
+  - guide-name
+
+evidence_all_families:
+  - a document or record to collect
+
+evidence_family_one:
+  - a document or record to collect
+
+evidence_family_two:
+  - a document or record to collect
+
+left_to_a_person:
+  - confirming roles from the definitions
+  - releasing any declaration

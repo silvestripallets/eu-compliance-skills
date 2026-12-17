@@ -1,0 +1,22 @@
+# Example mapping for examples/synthetic/products.sample.csv (a fictional ERP export).
+# Format: the restricted YAML subset read by core/scripts/miniyaml.py.
+#   normalized column: name of the source column (exactly as in the export's header row)
+#
+# Run:  python core/scripts/csv_adapter.py adapters/csv/mapping.example.yaml \
+#           examples/synthetic/products.sample.csv --out products.normalized.csv
+
+# How the export is written
+delimiter: semicolon     # comma | semicolon | tab | pipe | one character
+encoding: utf-8          # utf-8 | utf-8-sig | cp1252 | latin-1 | ...
+decimal: comma           # comma | dot : how numbers (quantity) are written in the export
+
+# normalized column: source column
+product_code: Artikelnr
+description: Bezeichnung
+material: Werkstoff
+quantity: Menge
+unit: ME
+origin_country: Ursprungsland
+supplier_code: Lieferant
+hs_code: Zolltarif
+# The export column "Interne Notiz" is not mapped on purpose: the adapter reports it as unmapped.

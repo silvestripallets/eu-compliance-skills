@@ -1,0 +1,7 @@
+# Synthetic data for templates/open-items-report.html.
+doc_ref: OI-2026-12
+as_of: 2026-12-13
+prepared_by: A. Sample
+release_state: DRAFT, not released
+scope: product family FAM-01 and its three suppliers
+check_result: open_items.py on 2026-12-13 gave no FAIL and one WARN (OI-07 is one day overdue)

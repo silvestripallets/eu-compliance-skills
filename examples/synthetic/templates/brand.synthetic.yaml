@@ -1,0 +1,14 @@
+# Brand file for the synthetic examples. Fictional organisation.
+organisation_name: Example Pallets Ltd
+accent_colour: '#1f3a5f'
+font_stack:
+  - system-ui
+  - -apple-system
+  - Segoe UI
+  - Roboto
+  - Helvetica Neue
+  - Arial
+  - Noto Sans
+  - Liberation Sans
+  - sans-serif
+logo_path: logo.synthetic.svg

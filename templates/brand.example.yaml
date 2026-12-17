@@ -1,0 +1,27 @@
+# Theme for the printable templates. Restricted YAML subset (see docs/DESIGN.md).
+# Copy this file to brand.yaml, edit the values and pass it with --brand.
+# v0.1 has one neutral theme; these four keys are the only inputs.
+
+# Printed in the masthead and in the page header. Replace before use.
+organisation_name: Your organisation name
+
+# Hex colour, #RRGGBB. Must reach 4.5:1 contrast against white (checked on render).
+accent_colour: '#1f3a5f'
+
+# System fonts only, first match wins. See templates/STYLE.md section 2 for the allowed list.
+font_stack:
+  - system-ui
+  - -apple-system
+  - BlinkMacSystemFont
+  - Segoe UI
+  - Roboto
+  - Helvetica Neue
+  - Helvetica
+  - Arial
+  - Noto Sans
+  - Liberation Sans
+  - DejaVu Sans
+  - sans-serif
+
+# Optional. PNG, JPEG or SVG up to 200 KB, relative to this file. Inlined as a data URI.
+# logo_path: logo.svg

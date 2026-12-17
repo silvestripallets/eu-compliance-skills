@@ -1,0 +1,7 @@
+# Synthetic data for templates/sources-register.html. Rows are a copy of examples/synthetic/facts.sample.csv.
+doc_ref: SRC-2026-004
+date_prepared: 2026-12-13
+prepared_by: A. Sample
+release_state: DRAFT, not released
+register_name: pallet products ACME-001 to ACME-005
+facts_file: examples/synthetic/facts.sample.csv

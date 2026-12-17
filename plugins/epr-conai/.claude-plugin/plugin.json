@@ -1,0 +1,9 @@
+{
+  "name": "epr-conai",
+  "version": "0.1.0",
+  "description": "Where-to-read guide for Italian packaging extended producer responsibility (Legislative Decree 152/2006, packaging title), the CONAI environmental contribution and the PPWR producer register articles. No dated legal conclusions.",
+  "author": {
+    "name": "eu-compliance-skills contributors"
+  },
+  "license": "Apache-2.0"
+}

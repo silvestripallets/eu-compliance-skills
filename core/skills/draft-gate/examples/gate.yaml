@@ -1,0 +1,24 @@
+# Fictional gate configuration (example)
+forbidden_phrases:
+  - in preparation
+  - we will send
+  - as soon as
+  - shortly
+  - to follow
+  - available on request
+placeholder_patterns:
+  - TODO
+  - \[MISSING\]
+  - \[\[.*\]\]
+deny_recipients:
+  - internal-box@example.com
+allow_recipient_domains:
+  - example.org
+compliance_words:
+  - compliant
+  - conforms
+  - conformity
+banned_version_words:
+  - Rev.
+  - Revision
+  - replaces the

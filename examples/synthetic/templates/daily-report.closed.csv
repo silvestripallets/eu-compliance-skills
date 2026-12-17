@@ -1,0 +1,4 @@
+id,item,result,evidence
+OI-01,Supplier code check for ACME-001,Supplier code matches the purchasing extract,dossier ACME-001 processed/supplier-master-extract.csv
+OI-02,Load test report for ACME-P-121,Report TR-ACME-0042 read and logged; TF-17 marked VERIFIED by C. Sample,technical file 08-tests/TR-ACME-0042
+OI-04,Marking specimen photos,Six photos filed; TF-19 marked VERIFIED by B. Example,technical file 09-marking/PHOTO-FAM-01

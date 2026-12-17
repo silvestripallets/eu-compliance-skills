@@ -1,0 +1,25 @@
+doc_no,document,reference,version,location,status,last_verified,verified_by
+TF-01,Product family description,DESC-FAM-01,rev C,01-description/,VERIFIED,2026-11-20,B. Example
+TF-02,"Drawing, pallet ACME-P-120",DRW-P-120,rev C,02-drawings/,VERIFIED,2026-11-20,B. Example
+TF-03,"Drawing, pallet ACME-P-121",DRW-P-121,rev B,02-drawings/,VERIFIED,2026-11-20,B. Example
+TF-04,"Drawing, pallet ACME-P-122",DRW-P-122,rev B,02-drawings/,INFERRED,not checked,awaiting check
+TF-05,"Bill of materials, all three products",BOM-FAM-01,rev 4,03-materials/,VERIFIED,2026-11-21,B. Example
+TF-06,Deck board specification,SPEC-B22,issue 2,03-materials/,VERIFIED,2026-11-21,C. Sample
+TF-07,Block specification,SPEC-BLK-01,issue 1,03-materials/,INFERRED,not checked,awaiting check
+TF-08,Nail specification and supplier sheet,SPEC-NL-01,issue 3,03-materials/,VERIFIED,2026-11-22,C. Sample
+TF-09,"Supplier evidence, deck boards",REQ-2026-014,request in draft,04-suppliers/ACME-001/,MISSING,not checked,awaiting evidence
+TF-10,"Supplier evidence, blocks",REQ-2026-011,reply of 2026-11-30,04-suppliers/ACME-002/,INFERRED,not checked,awaiting check
+TF-11,"Supplier evidence, nails",REQ-2026-012,reply of 2026-12-02,04-suppliers/ACME-003/,VERIFIED,2026-12-04,A. Sample
+TF-12,"Heat treatment records, lots 1 to 12",HT-LOG-2026,12 lots,05-treatment/,INFERRED,not checked,awaiting check
+TF-13,"Heat treatment records, lots 13 to 20",HT-LOG-2026-B,none received,05-treatment/,MISSING,not checked,awaiting evidence
+TF-14,Moisture content checks at goods-in,MC-2026,weekly sheets,06-goods-in/,VERIFIED,2026-12-01,C. Sample
+TF-15,Material composition summary,MAT-SUM-01,draft 2,07-composition/,INFERRED,not checked,awaiting check
+TF-16,"Load test report, ACME-P-120",TR-ACME-0041,issue 1,08-tests/,VERIFIED,2026-10-30,C. Sample
+TF-17,"Load test report, ACME-P-121",TR-ACME-0042,issue 1,08-tests/,VERIFIED,2026-12-12,C. Sample
+TF-18,"Load test report, ACME-P-122",TR-ACME-0043,no test yet,08-tests/,MISSING,not checked,awaiting evidence
+TF-19,Marking specimen photos,PHOTO-FAM-01,set of 6,09-marking/,VERIFIED,2026-12-11,B. Example
+TF-20,Marking stamp register,STAMP-REG,rev 1,09-marking/,VERIFIED,2026-11-25,B. Example
+TF-21,Production control plan,PCP-FAM-01,rev 2,10-production/,INFERRED,not checked,awaiting check
+TF-22,Repair and re-use instructions,REP-FAM-01,rev 1,10-production/,VERIFIED,2026-11-26,C. Sample
+TF-23,Customer product sheet,PS-FAM-01,rev 5,11-customer/,INFERRED,not checked,awaiting check
+TF-24,Internal review record,REV-FAM-01,no review yet,12-review/,MISSING,not checked,awaiting evidence

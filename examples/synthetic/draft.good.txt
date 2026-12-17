@@ -1,0 +1,20 @@
+From: compliance@example.com
+To: buyer@example.org
+Cc: sales@example.com
+Subject: Product data for pallet ACME-001
+
+Dear Ms Buyer,
+
+You asked what pallet ACME-001 is made of and whether it meets Example
+Specification ES-1.
+
+Pallet ACME-001 is made of untreated pine boards [fact:ACME-001-MAT]. It is
+compliant with Example Specification ES-1 [fact:ES1-CONF].
+
+We do not have the country of origin of the boards on file, so we cannot
+state it today. Only your supplier can tell us; please send the origin if
+you have it.
+
+Kind regards,
+Alex Example
+Example Pallets Ltd

@@ -1,0 +1,7 @@
+Artikelnr;Bezeichnung;Werkstoff;Menge;ME;Ursprungsland;Lieferant;Zolltarif;Interne Notiz
+ACME-001;Pallet 1200x800, heat-treated;softwood;1.250;pcs;PL;SUP-100;4415.20;fictional sample row
+ACME-002;Pallet 1200x1000, heat-treated;softwood;800;pcs;PL;SUP-100;4415.20;fictional sample row
+ACME-003;Pallet collar 1200x800;softwood;340;pcs;DE;SUP-101;4415.20;fictional sample row
+ACME-004;Crate 600x400x300;birch plywood;12,5;m3;;SUP-102;4415.10;origin deliberately left empty
+ACME-005;Pallet 800x600, new;softwood;95;pcs;SE;SUP-103;4415.20;fictional sample row
+ACME-006;Pallet 1200x800, repaired;softwood;2.100;pcs;DE;SUP-101;4415.20;fictional sample row

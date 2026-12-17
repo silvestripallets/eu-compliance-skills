@@ -1,0 +1,92 @@
+name: freshness
+
+# Facts expire and pages move. This weekly job re-checks the facts files and the pointer tables
+# (sources.csv) of the shipped plugins: an expired or malformed VERIFIED fact, or an excerpt that no
+# longer matches its hash, fails the run (on purpose, so somebody has to look), and the source links
+# are probed. The samples in examples/ carry fixed dates and are checked by the test suite with a
+# pinned --today, not here: they would only turn this job red for good once their dates pass.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"      # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Validate every facts file and pointer table (expiry, provenance, hashes)
+        shell: bash
+        run: |
+          mapfile -t files < <(find plugins -type f \( -iname '*facts*.csv' -o -name 'sources.csv' \) 2>/dev/null | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::warning::no facts csv or sources.csv found under plugins/; nothing to check"
+            exit 0
+          fi
+          status=0
+          for f in "${files[@]}"; do
+            echo "== $f"
+            python core/scripts/facts_check.py "$f" --strict || status=1
+          done
+          exit "$status"
+      - name: Probe the source links of the plugins' facts and pointer tables
+        shell: bash
+        run: |
+          mapfile -t files < <(find plugins -type f \( -iname '*facts*.csv' -o -name 'sources.csv' \) 2>/dev/null | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::warning::no facts csv or sources.csv under plugins/; no links to probe"
+            exit 0
+          fi
+          python - "${files[@]}" <<'PY'
+          import csv
+          import sys
+          import urllib.error
+          import urllib.request
+
+          UA = {"User-Agent": "eu-compliance-skills-freshness/1.0 (link check)"}
+          failed = 0
+          seen = {}
+          for path in sys.argv[1:]:
+              with open(path, newline="", encoding="utf-8-sig") as fh:
+                  for row in csv.DictReader(fh):
+                      url = (row.get("source_url") or "").strip()
+                      if url.startswith("https://") and url not in seen:
+                          seen[url] = path
+          for url, path in sorted(seen.items()):
+              code = None
+              for method in ("HEAD", "GET"):
+                  req = urllib.request.Request(url, method=method, headers=UA)
+                  try:
+                      with urllib.request.urlopen(req, timeout=30) as resp:
+                          code = resp.status
+                  except urllib.error.HTTPError as exc:
+                      code = exc.code
+                  except Exception as exc:          # DNS, TLS, timeout ...
+                      code = str(exc)
+                  if isinstance(code, int) and 200 <= code < 400:
+                      break
+                  if method == "HEAD" and code in (403, 405, 501):
+                      continue                      # some servers refuse HEAD: retry with GET
+                  break
+              if isinstance(code, int) and 200 <= code < 400:
+                  print("PASS LINK %s (%s)" % (url, code))
+              elif code in (403, 429):
+                  print("WARN LINK %s answered %s: blocked or rate limited, check by hand (%s)" % (url, code, path))
+              else:
+                  print("FAIL LINK %s answered %s (%s)" % (url, code, path))
+                  failed += 1
+          print("%d links, %d failed" % (len(seen), failed))
+          sys.exit(1 if failed else 0)
+          PY

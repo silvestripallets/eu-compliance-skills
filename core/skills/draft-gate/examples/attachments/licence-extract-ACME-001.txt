@@ -1,0 +1,2 @@
+Synthetic example file (fictional data).
+Example Pallets Ltd - heat treatment licence ACME-001 - status: active

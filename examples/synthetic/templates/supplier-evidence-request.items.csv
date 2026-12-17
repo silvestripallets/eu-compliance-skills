@@ -1,0 +1,5 @@
+item_no,product,evidence,why_supplier,already_held
+1,Boards ACME-001-B22,"Country and region of harvest for each delivery lot in 2026, listed by lot number",Only you know the harvest origin of each lot,Lot numbers on our delivery notes
+2,Boards ACME-001-B22 and B25,"Heat treatment record per lot: kiln run number, date and the temperature log of the run",The kiln logs are kept at your site,Treatment marks seen on the boards at goods-in
+3,Boards ACME-001-B25,Name of the forest owner or first seller for lots you bought through a trader,Trade documents before you are not visible to us,none held
+4,All boards,Statement whether any preservative or coating is applied after sawing,Only you know your own processing steps,"Product sheet says untreated timber, with no date"

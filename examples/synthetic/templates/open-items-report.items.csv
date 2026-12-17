@@ -1,0 +1,9 @@
+id,item,owner,next_step,due,status
+OI-07,Composition summary still in draft (TF-15),C. Sample,Compare draft 2 with bill of materials rev 4,2026-12-12,in_progress
+OI-03,Supplier evidence for deck boards (TF-09),A. Sample,Release request REQ-2026-014 after review,2026-12-16,open
+OI-05,Heat treatment records for lots 13 to 20 (TF-13),B. Example,Ask ACME-001 for copies of the kiln logs,2026-12-18,waiting
+OI-08,Internal review record for FAM-01 (TF-24),B. Example,Set the review meeting with the production lead,2026-12-19,open
+OI-06,Load test for ACME-P-122 (TF-18),C. Sample,Book a test slot with the laboratory,2027-01-12,open
+OI-01,Supplier code check for ACME-001,A. Sample,,,done
+OI-02,Load test report for ACME-P-121 (TF-17),C. Sample,,,done
+OI-04,Marking specimen photos (TF-19),B. Example,,,done

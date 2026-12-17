@@ -1,0 +1,104 @@
+# Preset for firms that make, repair, trade or use wooden pallets and wood packaging.
+# Data scaffolding only. It lists which guides to read and which evidence to collect.
+# It states NO verdict on whether any product or firm is covered by any regime.
+# Restricted YAML subset: key value pairs and one-level lists only.
+name: wood-pallet
+version: 0.1.0
+verdicts: none
+note: Read each guide and the official text yourself; a family listed here is a prompt to read, not a finding.
+
+families:
+  - pallets
+  - pallet-collars
+  - boxes-and-crates
+  - cable-drums
+  - dunnage
+  - repaired-or-reconditioned-pallets
+  - pooled-pallets
+
+# Guides to read for every family. Per-family notes are in the guides' evidence checklists.
+guides_pallets:
+  - ppwr
+  - eudr
+  - ispm15-fitok
+  - epr-conai
+guides_pallet_collars:
+  - ppwr
+  - eudr
+  - ispm15-fitok
+  - epr-conai
+guides_boxes_and_crates:
+  - ppwr
+  - eudr
+  - ispm15-fitok
+  - epr-conai
+guides_cable_drums:
+  - ppwr
+  - eudr
+  - ispm15-fitok
+  - epr-conai
+guides_dunnage:
+  - ppwr
+  - eudr
+  - ispm15-fitok
+  - epr-conai
+guides_repaired_or_reconditioned_pallets:
+  - ppwr
+  - eudr
+  - ispm15-fitok
+  - epr-conai
+guides_pooled_pallets:
+  - ppwr
+  - eudr
+  - ispm15-fitok
+  - epr-conai
+
+# Evidence to collect per family. Each line is a document or record, not a conclusion.
+evidence_all_families:
+  - product record with name, code, dimensions, drawing or photo, bill of materials
+  - role record per flow showing who specifies, who makes, who imports, whose name is on the product
+  - supplier records for wood, fasteners, coatings and adhesives with product-specific declarations
+  - customs code as it appears on the firm's own documents
+  - registrations, authorisations and memberships with number, issuer and date
+  - draft declarations kept as drafts with the name of the person who may release them
+
+evidence_pallets:
+  - species and grade of wood and the treatment records
+  - dimensions and design drawing, and the customer specification if any
+  - delivery notes naming the pallets, and flow descriptions per customer
+  - production records linking pallet lots to input wood lots
+
+evidence_pallet_collars:
+  - dimensions, hinge and closure hardware, any metal or plastic parts
+  - sale, rental or pool terms for collar sets
+
+evidence_boxes_and_crates:
+  - specification and customer order showing what the item is made to carry
+  - whether built for single trips or repeated use, with the evidence for that statement
+  - liners and closures with supplier data
+
+evidence_cable_drums:
+  - drum dimensions, wood or board parts, metal flanges and bolts
+  - return and reuse records
+  - paint or treatment data sheets
+
+evidence_dunnage:
+  - material, size and treatment records
+  - how the item is described on sales documents and customs documents
+
+evidence_repaired_or_reconditioned_pallets:
+  - repair records with replaced parts, supplier and material documents
+  - the mark before and after repair and the authorisation of the repairer
+  - how the item is identified after repair and who is shown as operator
+
+evidence_pooled_pallets:
+  - pool operator terms and declarations naming the pallet types
+  - records of pallets received and returned
+  - who declares and pays for pooled units, for each regime whose text or consortium rules ask for it
+
+# Open items the preset leaves to a person.
+left_to_a_person:
+  - confirming each role per flow from the definitions
+  - comparing product description and customs code with the official annexes
+  - reading dates and thresholds in the consolidated texts and on the Commission pages
+  - releasing any declaration, statement or filing

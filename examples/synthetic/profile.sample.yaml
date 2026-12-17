@@ -1,0 +1,22 @@
+# Synthetic profile for a fictional company. See profile/schema.md for every field.
+# Check it with:  python core/scripts/profile_check.py examples/synthetic/profile.sample.yaml
+company_name: Example Pallets Ltd
+profile_version: 1
+sector: wood_packaging
+size_class: small
+role_in_supply_chain: manufacturer
+erp: none                  # "none" = spreadsheets only; otherwise the name of the system
+output_formats:
+  - csv
+  - pdf
+countries:
+  - DE
+  - IT
+  - PL
+products:
+  - ACME-001
+  - ACME-002
+  - ACME-003
+  - ACME-004
+  - ACME-005
+  - ACME-006

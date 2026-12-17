@@ -1,0 +1,46 @@
+{
+  "name": "eu-compliance-skills",
+  "owner": {
+    "name": "eu-compliance-skills contributors"
+  },
+  "metadata": {
+    "description": "A method for AI agents that handle EU compliance files (PPWR, EUDR, ISPM 15, packaging EPR): sourced facts, expiring evidence, gated drafts, human release. Not legal advice."
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "source": "./core",
+      "description": "Method skills: fact states, source-first reading, draft gate, human release, append-only registers, locked texts, counterparty dossiers, open items.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ppwr",
+      "source": "./plugins/ppwr",
+      "description": "Where to read in Regulation (EU) 2025/40 (PPWR): article pointers, operator questions, evidence checklists. No dated legal conclusions.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "eudr",
+      "source": "./plugins/eudr",
+      "description": "Where to read in Regulation (EU) 2023/1115 (EUDR): article pointers, operator questions, evidence checklists. No dated legal conclusions.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ispm15-fitok",
+      "source": "./plugins/ispm15-fitok",
+      "description": "Where to read on ISPM 15 wood packaging marking and the Italian FITOK regime: pointers, operator questions, evidence checklists.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "epr-conai",
+      "source": "./plugins/epr-conai",
+      "description": "Where to read on Italian packaging EPR and the CONAI contribution: pointers, operator questions, evidence checklists.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    }
+  ]
+}

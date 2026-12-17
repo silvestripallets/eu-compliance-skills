@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evidence request {{doc_ref}}</title>
+<!--
+  Template: supplier evidence request (templates/README.md).
+  Ask only for evidence that only the supplier holds. Rows: --rows items=FILE.csv with columns
+  item_no, product, evidence, why_supplier, already_held.
+-->
+<style>
+/* BASE:START  shared by every template; keep identical (tests compare it). See templates/STYLE.md. */
+:root {
+  --accent: {{brand_accent}};
+  --font: {{brand_font_stack}};
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  --ink: #14181d;
+  --muted: #4a5360;
+  --rule: #6b7480;
+  --alert: #8a1c1c;
+  --fs-small: 9pt;
+  --fs-body: 10pt;
+  --fs-h2: 12pt;
+  --fs-h1: 18pt;
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 22mm;
+  @top-left { font-family: {{brand_font_stack}}; font-size: 9pt; color: #4a5360; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-right { font-family: {{brand_font_stack}}; font-size: 9pt; color: #4a5360; vertical-align: bottom; padding-bottom: 4mm; content: "{{brand_organisation}}"; }
+  @bottom-left { font-family: {{brand_font_stack}}; font-size: 9pt; color: #14181d; font-weight: 700; vertical-align: top; padding-top: 4mm; content: "{{release_state}}"; }
+  @bottom-right { font-family: {{brand_font_stack}}; font-size: 9pt; color: #4a5360; vertical-align: top; padding-top: 4mm; }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+* { box-sizing: border-box; }
+html {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  color: var(--ink);
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { margin: 0; line-height: 1.4; font-variant-numeric: tabular-nums lining-nums; }
+@media screen { body { max-width: 178mm; margin: 12mm auto; padding: 0 4mm; } }
+
+/* masthead and title */
+.masthead {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm;
+  padding-bottom: 2mm; border-bottom: 2pt solid var(--accent);
+}
+.brand { display: flex; align-items: center; gap: 3mm; margin: 0; font-weight: 650; }
+.brand .logo { display: block; height: 9mm; width: auto; }
+.masthead .ref { margin: 0; font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
+h1 { font-size: var(--fs-h1); line-height: 1.2; font-weight: 650; margin: 6mm 0 4mm; break-after: avoid; }
+h2 {
+  font-size: var(--fs-h2); line-height: 1.25; font-weight: 650; margin: 7mm 0 2.5mm;
+  padding-top: 2mm; border-top: 0.5pt solid var(--rule); break-after: avoid;
+}
+h3 { font-size: var(--fs-body); font-weight: 650; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; max-width: 150mm; }
+ul { margin: 0 0 2.5mm; padding-left: 5mm; max-width: 150mm; }
+li { margin-bottom: 1mm; }
+
+/* document control and key-value blocks */
+dl { margin: 0; }
+dt { font-size: var(--fs-small); color: var(--muted); }
+dd { margin: 0; }
+.control {
+  display: grid; grid-template-columns: 1.1fr 1fr 1.2fr 1.5fr; gap: 0 6mm;
+  padding: 0 0 1mm; break-inside: avoid;
+}
+.control .state { font-weight: 700; }
+.kv { display: grid; grid-template-columns: 38mm 1fr; gap: 1.2mm 4mm; break-inside: avoid; }
+.kv dt { padding-top: 0.6mm; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-small); margin: 0 0 4mm; }
+caption { caption-side: top; text-align: left; font-size: var(--fs-small); color: var(--muted); padding: 0 0 1.5mm; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td {
+  text-align: left; vertical-align: top; padding: 1.2mm 2.5mm 1.2mm 0;
+  border-bottom: 0.5pt solid var(--rule); overflow-wrap: anywhere;
+}
+th:last-child, td:last-child { padding-right: 0; }
+thead th { font-weight: 650; vertical-align: bottom; border-bottom: 1pt solid var(--ink); }
+tbody th { font-weight: 400; }
+.num { text-align: right; }
+.mono, .id { font-family: var(--mono); }
+.muted { color: var(--muted); }
+
+/* states: the word carries the meaning, the line style repeats it for black-and-white print */
+.st {
+  display: inline-block; padding: 0 1.4mm; font-size: var(--fs-small); font-weight: 700;
+  letter-spacing: 0.03em; line-height: 1.5; white-space: nowrap; border: 1pt solid currentColor;
+}
+.st-verified { color: var(--accent); }
+.st-inferred { color: var(--ink); border-style: dashed; }
+.st-missing { color: var(--alert); border: 2.5pt double currentColor; }
+.states td:nth-child(2) { color: var(--muted); }
+
+/* tick boxes to fill in by hand */
+.box {
+  display: inline-block; width: 3.2mm; height: 3.2mm; margin-right: 1.2mm;
+  border: 0.75pt solid var(--ink); vertical-align: -0.6mm;
+}
+.choice { display: block; white-space: nowrap; }
+.choice + .choice { margin-top: 1.2mm; }
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.5mm; overflow-wrap: anywhere; }
+.endmark {
+  margin-top: 8mm; padding-top: 2mm; border-top: 0.5pt solid var(--rule);
+  font-size: var(--fs-small); color: var(--muted); max-width: none;
+}
+/* BASE:END */
+@page {
+  @top-left { content: "Evidence request {{doc_ref}}"; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); }
+}
+col.c-no { width: 9mm; }
+col.c-product { width: 30mm; }
+col.c-evidence { width: 44mm; }
+col.c-why { width: 34mm; }
+col.c-held { width: 30mm; }
+col.c-reply { width: 31mm; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <p class="brand">{{brand_logo}}<span>{{brand_organisation}}</span></p>
+  <p class="ref">{{doc_ref}}</p>
+</header>
+<main>
+<h1>Evidence request for {{supplier_name}}</h1>
+<dl class="control">
+  <div><dt>Reference</dt><dd class="id">{{doc_ref}}</dd></div>
+  <div><dt>Date prepared</dt><dd>{{date_prepared}}</dd></div>
+  <div><dt>Prepared by</dt><dd>{{prepared_by}}</dd></div>
+  <div><dt>Release state</dt><dd class="state">{{release_state}}</dd></div>
+</dl>
+
+<section>
+<h2>Addressee and reply</h2>
+<dl class="kv">
+  <dt>Supplier</dt><dd>{{supplier_name}} <span class="muted">(supplier code <span class="id">{{supplier_ref}}</span>)</span></dd>
+  <dt>For the attention of</dt><dd>{{supplier_contact_role}}</dd>
+  <dt>Products concerned</dt><dd>{{products_concerned}}</dd>
+  <dt>Reply by</dt><dd>{{reply_by}}</dd>
+  <dt>Reply to</dt><dd>{{reply_to}}</dd>
+</dl>
+</section>
+
+<section>
+<h2>Why you are receiving this request</h2>
+<p>We keep a compliance file for the products above. This request lists only the evidence that you hold and we cannot get from any other source. Each line also shows what we already have, so you do not need to send it again.</p>
+<p>Public sources we have already read ourselves: {{already_read}}.</p>
+</section>
+
+<section>
+<h2>Evidence requested</h2>
+<table>
+<caption>{{items.count}} items. Tick one box per item in the last column, or answer in the same order by email.</caption>
+<colgroup><col class="c-no"><col class="c-product"><col class="c-evidence"><col class="c-why"><col class="c-held"><col class="c-reply"></colgroup>
+<thead>
+<tr><th scope="col">No.</th><th scope="col">Product or material</th><th scope="col">Evidence requested</th><th scope="col">Why only you hold it</th><th scope="col">Already on our file</th><th scope="col">Your reply</th></tr>
+</thead>
+<tbody>
+<!-- repeat: items -->
+<tr>
+  <th scope="row" class="id">{{item_no}}</th>
+  <td>{{product}}</td>
+  <td>{{evidence}}</td>
+  <td>{{why_supplier}}</td>
+  <td>{{already_held}}</td>
+  <td><span class="choice"><span class="box"></span>Attached</span><span class="choice"><span class="box"></span>Not available</span></td>
+</tr>
+<!-- /repeat -->
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>How to reply</h2>
+<ul>
+  <li>Send one file per item and start each file name with the item number, for example <span class="id">2-heat-treatment-record.pdf</span>.</li>
+  <li>If an item does not exist or you cannot share it, tick Not available and give the reason in one line. That is a complete answer for that item.</li>
+  <li>Questions about this request: write to {{reply_to}} and quote the reference {{doc_ref}}.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p class="endmark">End of request {{doc_ref}}. Prepared by {{prepared_by}} on {{date_prepared}}.</p>
+</footer>
+</body>
+</html>

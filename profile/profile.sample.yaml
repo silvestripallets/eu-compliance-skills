@@ -1,0 +1,22 @@
+# Sample profile for a fictional firm, "Example Pallets Ltd". All data is invented.
+# Restricted YAML subset: key value pairs, one-level lists, comments. No nesting.
+sector: wood_packaging
+# size_class is a label chosen by a person from the firm's own figures and the official definition; the checker draws no legal conclusion from it.
+size_class: small
+role_in_supply_chain: manufacturer
+erp: spreadsheet
+output_formats:
+  - pdf
+  - docx
+  - xlsx
+countries:
+  - IT
+  - DE
+  - FR
+# Product codes only. Names and descriptions live in the normalized product list (see examples/synthetic/products.sample.csv).
+# ACME-001 four-way wooden pallet, ACME-002 wooden crate, ACME-003 wooden cable drum, ACME-004 wooden pallet collar (all fictional).
+products:
+  - ACME-001
+  - ACME-002
+  - ACME-003
+  - ACME-004

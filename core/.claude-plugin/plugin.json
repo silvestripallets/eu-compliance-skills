@@ -1,0 +1,9 @@
+{
+  "name": "core",
+  "version": "0.1.0",
+  "description": "Method skills for running an EU compliance file with an AI agent: fact states, source-first reading, draft gate, human release, append-only registers, locked texts, counterparty dossiers, open items. No legal conclusions.",
+  "author": {
+    "name": "eu-compliance-skills contributors"
+  },
+  "license": "Apache-2.0"
+}

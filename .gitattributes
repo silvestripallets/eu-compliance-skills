@@ -1,0 +1,23 @@
+# Normalise text to LF in the repository and in every checkout. SHA-256 manifests (locks.sha256,
+# MANIFEST.csv) and hash-chained registers must give the same result on Linux and Windows.
+* text=auto eol=lf
+
+# Hash manifests and CSV registers: always LF, never converted by an editor or by git.
+*.sha256 text eol=lf
+*.csv text eol=lf
+
+# Binary files: no conversion, no line-based diff.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.zip binary
+*.gz binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.odt binary
+*.ods binary

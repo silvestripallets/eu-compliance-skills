@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sources register SRC-2026-004</title>
+
+<style>
+/* BASE:START  shared by every template; keep identical (tests compare it). See templates/STYLE.md. */
+:root {
+  --accent: #1f3a5f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  --ink: #14181d;
+  --muted: #4a5360;
+  --rule: #6b7480;
+  --alert: #8a1c1c;
+  --fs-small: 9pt;
+  --fs-body: 10pt;
+  --fs-h2: 12pt;
+  --fs-h1: 18pt;
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 22mm;
+  @top-left { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; font-size: 9pt; color: #4a5360; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-right { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; font-size: 9pt; color: #4a5360; vertical-align: bottom; padding-bottom: 4mm; content: "Example Pallets Ltd"; }
+  @bottom-left { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; font-size: 9pt; color: #14181d; font-weight: 700; vertical-align: top; padding-top: 4mm; content: "DRAFT, not released"; }
+  @bottom-right { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; font-size: 9pt; color: #4a5360; vertical-align: top; padding-top: 4mm; }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+* { box-sizing: border-box; }
+html {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  color: var(--ink);
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { margin: 0; line-height: 1.4; font-variant-numeric: tabular-nums lining-nums; }
+@media screen { body { max-width: 178mm; margin: 12mm auto; padding: 0 4mm; } }
+
+/* masthead and title */
+.masthead {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm;
+  padding-bottom: 2mm; border-bottom: 2pt solid var(--accent);
+}
+.brand { display: flex; align-items: center; gap: 3mm; margin: 0; font-weight: 650; }
+.brand .logo { display: block; height: 9mm; width: auto; }
+.masthead .ref { margin: 0; font-family: var(--mono); font-size: var(--fs-small); color: var(--muted); }
+h1 { font-size: var(--fs-h1); line-height: 1.2; font-weight: 650; margin: 6mm 0 4mm; break-after: avoid; }
+h2 {
+  font-size: var(--fs-h2); line-height: 1.25; font-weight: 650; margin: 7mm 0 2.5mm;
+  padding-top: 2mm; border-top: 0.5pt solid var(--rule); break-after: avoid;
+}
+h3 { font-size: var(--fs-body); font-weight: 650; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; max-width: 150mm; }
+ul { margin: 0 0 2.5mm; padding-left: 5mm; max-width: 150mm; }
+li { margin-bottom: 1mm; }
+
+/* document control and key-value blocks */
+dl { margin: 0; }
+dt { font-size: var(--fs-small); color: var(--muted); }
+dd { margin: 0; }
+.control {
+  display: grid; grid-template-columns: 1.1fr 1fr 1.2fr 1.5fr; gap: 0 6mm;
+  padding: 0 0 1mm; break-inside: avoid;
+}
+.control .state { font-weight: 700; }
+.kv { display: grid; grid-template-columns: 38mm 1fr; gap: 1.2mm 4mm; break-inside: avoid; }
+.kv dt { padding-top: 0.6mm; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-small); margin: 0 0 4mm; }
+caption { caption-side: top; text-align: left; font-size: var(--fs-small); color: var(--muted); padding: 0 0 1.5mm; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td {
+  text-align: left; vertical-align: top; padding: 1.2mm 2.5mm 1.2mm 0;
+  border-bottom: 0.5pt solid var(--rule); overflow-wrap: anywhere;
+}
+th:last-child, td:last-child { padding-right: 0; }
+thead th { font-weight: 650; vertical-align: bottom; border-bottom: 1pt solid var(--ink); }
+tbody th { font-weight: 400; }
+.num { text-align: right; }
+.mono, .id { font-family: var(--mono); }
+.muted { color: var(--muted); }
+
+/* states: the word carries the meaning, the line style repeats it for black-and-white print */
+.st {
+  display: inline-block; padding: 0 1.4mm; font-size: var(--fs-small); font-weight: 700;
+  letter-spacing: 0.03em; line-height: 1.5; white-space: nowrap; border: 1pt solid currentColor;
+}
+.st-verified { color: var(--accent); }
+.st-inferred { color: var(--ink); border-style: dashed; }
+.st-missing { color: var(--alert); border: 2.5pt double currentColor; }
+.states td:nth-child(2) { color: var(--muted); }
+
+/* tick boxes to fill in by hand */
+.box {
+  display: inline-block; width: 3.2mm; height: 3.2mm; margin-right: 1.2mm;
+  border: 0.75pt solid var(--ink); vertical-align: -0.6mm;
+}
+.choice { display: block; white-space: nowrap; }
+.choice + .choice { margin-top: 1.2mm; }
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.5mm; overflow-wrap: anywhere; }
+.endmark {
+  margin-top: 8mm; padding-top: 2mm; border-top: 0.5pt solid var(--rule);
+  font-size: var(--fs-small); color: var(--muted); max-width: none;
+}
+/* BASE:END */
+@page {
+  @top-left { content: "Sources register SRC-2026-004"; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); }
+}
+col.c-id { width: 22mm; }
+col.c-claim { width: 43mm; }
+col.c-state { width: 22mm; }
+col.c-source { width: 39mm; }
+col.c-loc { width: 24mm; }
+col.c-ver { width: 28mm; }
+table.states { width: 128mm; }
+table.states col.s-state { width: 24mm; }
+table.states col.s-count { width: 24mm; }
+td.opt:empty::after, span.opt:empty::after { content: "not recorded"; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <p class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iMzgiIGhlaWdodD0iMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFmM2E1ZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTggMTJoMjRNOCAyMGgyNE04IDI4aDI0IiBzdHJva2U9IiMxZjNhNWYiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPgo=" alt="Logo of Example Pallets Ltd"><span>Example Pallets Ltd</span></p>
+  <p class="ref">SRC-2026-004</p>
+</header>
+<main>
+<h1>Sources register: pallet products ACME-001 to ACME-005</h1>
+<dl class="control">
+  <div><dt>Reference</dt><dd class="id">SRC-2026-004</dd></div>
+  <div><dt>Date prepared</dt><dd>2026-12-13</dd></div>
+  <div><dt>Prepared by</dt><dd>A. Sample</dd></div>
+  <div><dt>Release state</dt><dd class="state">DRAFT, not released</dd></div>
+</dl>
+
+<section>
+<h2>State of the facts</h2>
+<table class="states">
+<caption>7 facts listed. The counts come from the table below.</caption>
+<colgroup><col class="s-state"><col><col class="s-count"></colgroup>
+<thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col" class="num">Facts</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="st st-verified">VERIFIED</span></th><td>A named person read the primary source at the locator, on the date shown.</td><td class="num">5</td></tr>
+<tr><th scope="row"><span class="st st-inferred">INFERRED</span></th><td>Derived by the preparer. Do not quote it as checked.</td><td class="num">1</td></tr>
+<tr><th scope="row"><span class="st st-missing">MISSING</span></th><td>No source found yet. It has an owner and a next step in the open-items report.</td><td class="num">1</td></tr>
+</tbody>
+</table>
+<p>The full record of each fact, with the quoted excerpt and its SHA-256, is in <span class="id">examples/synthetic/facts.sample.csv</span>.</p>
+</section>
+
+<section>
+<h2>Facts and their sources</h2>
+<table>
+<caption>Links are printed in full so the source can be found from paper.</caption>
+<colgroup><col class="c-id"><col class="c-claim"><col class="c-state"><col class="c-source"><col class="c-loc"><col class="c-ver"></colgroup>
+<thead>
+<tr><th scope="col">Id</th><th scope="col">Fact</th><th scope="col">State</th><th scope="col">Source</th><th scope="col">Locator</th><th scope="col">Verified on, by</th></tr>
+</thead>
+<tbody>
+
+<tr>
+  <th scope="row" class="id">ACME-001-MAT</th>
+  <td class="opt">Pallet ACME-001 is made of untreated pine boards</td>
+  <td><span class="st st-verified">VERIFIED</span></td>
+  <td class="opt"><a href="https://example.com/specs/acme-001">https://example.com/specs/acme-001</a></td>
+  <td class="opt">Section 2 (Materials)</td>
+  <td><span class="opt">2026-11-20</span><br><span class="muted">Jane Example</span></td>
+</tr>
+
+<tr>
+  <th scope="row" class="id">ACME-001-DIM</th>
+  <td class="opt">Pallet ACME-001 measures 1200 x 800 mm</td>
+  <td><span class="st st-verified">VERIFIED</span></td>
+  <td class="opt"><a href="https://example.com/specs/acme-001">https://example.com/specs/acme-001</a></td>
+  <td class="opt">Section 3 (Dimensions)</td>
+  <td><span class="opt">2026-11-20</span><br><span class="muted">Jane Example</span></td>
+</tr>
+
+<tr>
+  <th scope="row" class="id">ES1-CONF</th>
+  <td class="opt">Pallet ACME-001 is compliant with Example Specification ES-1</td>
+  <td><span class="st st-verified">VERIFIED</span></td>
+  <td class="opt"><a href="https://example.org/standards/es-1">https://example.org/standards/es-1</a></td>
+  <td class="opt">Clause 4.2</td>
+  <td><span class="opt">2026-11-25</span><br><span class="muted">Jane Example</span></td>
+</tr>
+
+<tr>
+  <th scope="row" class="id">ACME-002-LEAD</th>
+  <td class="opt">Standard lead time for ACME-002 is 10 working days</td>
+  <td><span class="st st-verified">VERIFIED</span></td>
+  <td class="opt"><a href="https://example.com/price-list">https://example.com/price-list</a></td>
+  <td class="opt">Table 1</td>
+  <td><span class="opt">2026-12-01</span><br><span class="muted">Sam Sample</span></td>
+</tr>
+
+<tr>
+  <th scope="row" class="id">ACME-003-TREAT</th>
+  <td class="opt">ACME-003 is probably heat treated</td>
+  <td><span class="st st-inferred">INFERRED</span></td>
+  <td class="opt"></td>
+  <td class="opt"></td>
+  <td><span class="opt"></span><br><span class="muted"></span></td>
+</tr>
+
+<tr>
+  <th scope="row" class="id">ACME-004-ORIGIN</th>
+  <td class="opt"></td>
+  <td><span class="st st-missing">MISSING</span></td>
+  <td class="opt"></td>
+  <td class="opt"></td>
+  <td><span class="opt"></span><br><span class="muted"></span></td>
+</tr>
+
+<tr>
+  <th scope="row" class="id">ACME-005-INTERNAL</th>
+  <td class="opt">Internal margin target for ACME-005 is reviewed yearly</td>
+  <td><span class="st st-verified">VERIFIED</span></td>
+  <td class="opt"><a href="https://example.com/internal/policy">https://example.com/internal/policy</a></td>
+  <td class="opt">Section 1</td>
+  <td><span class="opt">2026-11-10</span><br><span class="muted">Sam Sample</span></td>
+</tr>
+
+</tbody>
+</table>
+</section>
+</main>
+<footer>
+<p class="endmark">End of sources register SRC-2026-004. Prepared by A. Sample on 2026-12-13.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+name: Wrong or stale source
+description: A pointer, link, excerpt or claim in the repository no longer matches the official text.
+title: "Source: <file> - <short description>"
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This is the most useful kind of report. Use only public sources. Do not paste real company, customer, supplier or personal data. If you found such data in the repository, do not use this form: see SECURITY.md.
+  - type: input
+    id: file
+    attributes:
+      label: File
+      description: Path in the repository, and the row id or line if you can, for example `plugins/ppwr/sources.csv`, row `ppwr-art-001`.
+      placeholder: plugins/<regime>/sources.csv, row <id>
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim
+      description: What the repository says, copied as written.
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary source link
+      description: The Official Journal or the official body's page. Not a vendor page or a summary.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: actual_text
+    attributes:
+      label: What the text actually says
+      description: A short verbatim quotation, with the article, paragraph, annex or section, and the version you read (original Official Journal text or consolidated version and its date).
+    validations:
+      required: true
+  - type: input
+    id: date_read
+    attributes:
+      label: Date you read it
+      description: ISO date, YYYY-MM-DD.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Optional. For example a second source that disagrees, or a suggested fix.
+    validations:
+      required: false

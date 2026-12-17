@@ -1,0 +1,5 @@
+item_no,product,evidence,why_supplier,already_held
+1,Tavole ACME-001-B22,"Paese e regione di raccolta per ogni lotto consegnato nel 2026, elencati per numero di lotto",Solo voi conoscete l'origine di raccolta di ogni lotto,Numeri di lotto sui nostri documenti di trasporto
+2,Tavole ACME-001-B22 e B25,"Registro del trattamento termico per lotto: numero del ciclo di essiccazione, data e registrazione della temperatura del ciclo",I registri del forno sono conservati presso il vostro sito,Marchi di trattamento visti sulle tavole al ricevimento
+3,Tavole ACME-001-B25,Nome del proprietario forestale o del primo venditore per i lotti acquistati tramite un commerciante,I documenti commerciali a monte di voi non sono visibili a noi,nessuno
+4,Tutte le tavole,Dichiarazione se dopo la segagione viene applicato un conservante o un rivestimento,Solo voi conoscete le vostre fasi di lavorazione,"La scheda prodotto indica legno non trattato, senza data"

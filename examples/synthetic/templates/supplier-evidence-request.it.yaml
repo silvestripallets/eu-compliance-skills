@@ -1,0 +1,12 @@
+# Dati sintetici per templates/it/supplier-evidence-request.html. Solo nomi di fantasia.
+doc_ref: REQ-2026-014
+date_prepared: 2026-12-11
+prepared_by: A. Sample, ufficio conformità
+release_state: BOZZA, non rilasciata
+supplier_name: Example Timber Supplies Ltd
+supplier_ref: ACME-001
+supplier_contact_role: Responsabile qualità
+products_concerned: tavole di conifera segate per piani di pallet, codici ACME-001-B22 e ACME-001-B25
+reply_by: 2027-01-15
+reply_to: compliance@example.com
+already_read: la vostra scheda prodotto pubblica, la voce del registro pubblico per il vostro sito di trattamento, i nostri ordini di acquisto e documenti di trasporto del 2026

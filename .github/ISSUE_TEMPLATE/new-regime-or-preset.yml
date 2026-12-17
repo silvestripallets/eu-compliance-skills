@@ -1,0 +1,56 @@
+name: New regime or preset proposal
+description: Propose a new regime guide (plugin) or a sector preset.
+title: "Proposal: <regime or preset>"
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A regime guide gives only where to read, what to ask and what evidence to collect. It states no dates, thresholds, sanctions or scope verdicts. A preset is data scaffolding (product families, guides to read, evidence to collect). Read CONTRIBUTING.md first. Use fictional data only.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you propose?
+      options:
+        - A new regime guide (plugin)
+        - A new sector preset
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Regime or sector
+      placeholder: for example the name of the regulation, or the sector
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: Links to the Official Journal text or the official body's pages that the guide would point to.
+    validations:
+      required: true
+  - type: textarea
+    id: audience
+    attributes:
+      label: Who it would help
+      description: Which kind of firm, in which country, doing what. Do not name a real company.
+    validations:
+      required: true
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Who would verify the pointers
+      description: Pointers are proposed as INFERRED. Only a person marks them VERIFIED. Say who could do it, or write "nobody yet".
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: I will not include real company, person, address or credential data.
+          required: true
+        - label: I understand that the guide will contain no dated legal conclusions.
+          required: true
