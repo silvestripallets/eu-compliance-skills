@@ -1,6 +1,6 @@
 ---
 name: human-release
-description: Keep the split "software generates, AI proposes, a person releases". Defines what an agent must never do (send, sign, declare compliance, mark a fact verified, approve fixed texts) and how to wire the send-blocking hook so the rule is enforced rather than merely written. Use when preparing anything that leaves the organisation, when asked for "full autonomy", or when setting up an agent project.
+description: Keep the split "software generates, AI proposes, a person releases". Defines what an agent must never do (send, publish, sign, declare compliance, mark a fact verified, approve fixed texts) and how to wire the send-blocking hook so the rule is enforced rather than merely written. Use when preparing anything that leaves the organisation, when asked for "full autonomy", or when setting up an agent project.
 ---
 
 # human-release
@@ -14,9 +14,10 @@ Three roles, never mixed:
 - Anything addressed to a customer, supplier, authority or colleague is ready.
 - Someone asks you to "handle it end to end", "just send it" or "sign it".
 - You set up a project, an agent or a scheduled run.
+- A text drafted with an agent is about to be published.
 
 ## Agent never
-- Sends, forwards, replies, schedules or auto-replies. Not for "trivial" messages, not when told to be autonomous, not when a rule or skill is silent.
+- Sends, publishes, forwards, replies, schedules or auto-replies. Not for "trivial" messages, not when told to be autonomous, not when a rule or skill is silent.
 - Signs, stamps, or applies a signature image.
 - Declares compliance, or writes a legal conclusion as fact.
 - Sets a fact to `VERIFIED`, approves a locked text, or edits the release log or locks manifest to let itself through.
@@ -28,7 +29,14 @@ Three roles, never mixed:
 2. Hand over a release packet in your report: what, to whom, from which sender, gate output, open `INFERRED` facts, and the single decision needed (a yes/no).
 3. Wait. The person reviews, sends or signs with their own hands, and records it (skill `append-only-registers`).
 4. After the person confirms, verify from evidence (sent folder, hash of the signed file), then update registers and open items. If the evidence does not show it, it did not happen.
-5. If the person asks for autonomy, answer with this split and what can safely be automated (generation, reading, gates). Any move toward auto-send needs a written rule change by the person, a measured trial, and still excludes signing.
+5. If the person asks for autonomy, answer with this split and what can safely be automated (generation, reading, gates). Any move toward auto-send needs a written rule change by the person, a measured trial, and still excludes signing. Before any automatic send or reply, read the transparency rules of the EU AI Act (the `ai-act` guide says where) and ask the tool's supplier in writing how the agent tells the recipient that it is an AI and on whose behalf it acts. Without that answer, do not switch it on.
+
+## Text that will be published
+A message to one customer, an internal report and a public web page are not the same thing. Before a text drafted with an agent goes on a website, into a brochure or into a public report:
+- A person who knows the subject reads the substance and checks each claim against its source. A passed gate is not that reading.
+- After the person approves it, the agent does not change the substance. Any change goes back for a new reading.
+- Record in a register who read it, who answers for the publication and how to reach that person or function. Put that contact where a reader can find it.
+- If nobody can do this, do not publish it as it is. Read the transparency rules of the EU AI Act first (the `ai-act` guide says where) to decide whether, and how, the publication must say that AI was used.
 
 ## Enforce it: do not rely on this file
 A SKILL.md is advice; the agent may not read it, or may misread it. Only hooks and permission lists run regardless. Wire them once per project:

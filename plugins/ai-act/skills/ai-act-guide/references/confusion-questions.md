@@ -23,7 +23,7 @@ Resolve each from the source text. Write down the source, the version you read a
 ## Transparency
 
 10. Which paragraphs of Article 50 address providers and which address deployers? Which of them, if any, describes a use the firm makes?
-11. For text the firm publishes: what does Article 50(4) say about which text it covers and about human review and editorial responsibility? Does an e-mail to one customer count as publishing for that purpose? If the text does not settle it, record it as open.
+11. For each text the firm sends or publishes: what does Article 50(4) say about which text it covers and about human review and editorial responsibility? Compare the text with the examples of published and not published text in section 6.2.1 of the Commission guidelines on Article 50, and record which examples you relied on. If they do not settle it, record it as open.
 12. If someone outside the firm talks to a tool directly, who has the duty under Article 50(1), and what do the guidelines on Article 50 say about it?
 
 ## High-risk and prohibited uses

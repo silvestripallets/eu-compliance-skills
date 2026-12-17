@@ -112,4 +112,6 @@ Article titles, Annex III and the three definitions come from the consolidated t
 | the Commission pages under https://digital-strategy.ec.europa.eu/en/ named in the rows, and https://ai-act-service-desk.ec.europa.eu/en | page headings |
 | https://www.normattiva.it/ (the per-article URLs in the rows) | headings of Law no. 132 of 2025, Art. 11 and 20, and of Legislative Decree no. 152 of 1997, Art. 1-bis |
 
+Three rows were added on the same date: two headings from the table of contents of the Commission guidelines on Article 50 (https://ec.europa.eu/newsroom/dae/redirection/document/131215, PDF, sections 3 and 6.2.1) and the heading of Art. 13 of Law no. 132 of 2025 (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132~art13). Both were read through a scraping service as text, each excerpt was present on one line of that text, and only the first pages of the PDF were read by it.
+
 Not attempted: a national pointer for any country other than Italy, the implementing and delegated acts under the AI Act, standards, the Italian decrees adopted under Law no. 132 of 2025, and pointers into the Italian-language text of the acts (`README.it.md` links it). The EUR-Lex page for the act listed two consolidated versions, 02024R1689-20240712 and 02024R1689-20260727; the second is the one cited.

@@ -34,7 +34,8 @@ The full wording, the reason for each question and what the agent looks up inste
 4. Write `profile.yaml` with the keys of `profile/schema.md`, in the restricted YAML subset (`key: value`, one-level lists, `#` comments, no nesting). `role_in_supply_chain` is the firm's own description of what it does, not a legal role.
 5. Run the check. Fix FAIL. Keep a copy of the answers in the dossier of the company.
 6. Record what the firm does with each product and each flow (answers 1 and 5) in `facts.csv`, one `INFERRED` row per product and flow (skill `fact-states`). The legal role is not written anywhere until a person, with advice, decides it: open an item for it, and one for each answer still unknown (skill `open-items`). Never one role for the whole company; the same company can differ across products and flows.
-7. Re-run intake when something changes; edit forward, with a note on what changed and who confirmed.
+7. Open one item, with an owner, for the list of AI tools the firm uses and one for the record of what each user was told (see core/skills/README.md).
+8. Re-run intake when something changes; edit forward, with a note on what changed and who confirmed.
 
 ## Shape of the file
 A complete fictional profile is `examples/synthetic/profile.sample.yaml`. The smallest valid one looks like this:

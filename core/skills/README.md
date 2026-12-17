@@ -38,6 +38,19 @@ Skills are plain Markdown plus optional files, so any agent that reads instructi
    ```
 3. If the agent does not load skills by itself, read the relevant SKILL.md at the start of the task.
 
+## What each user should know first
+Give this to every person who works with the agent, and record the date.
+- The agent can be wrong and can invent a source. Only a person marks a fact VERIFIED.
+- A passed gate means "checked for known faults", not "correct".
+- The send-blocking hook misses things (docs/LIMITS.md). Do not give the agent tools that can send.
+- Ask your firm what must not be given to the tool, and who releases each kind of draft.
+- If a tool refuses an action, report it. Do not work around it.
+
+Keep the record. The first call creates the file with its columns; later rows need only `--values`:
+```
+python core/scripts/register_append.py ai-training.csv --header "date,recorded_by,users,content,given_by,note" --values "2026-02-01,operator,office staff,core skills briefing,A. Sample,fictional example"
+```
+
 ## What a skill cannot do
 A SKILL.md suggests. Hooks, deny lists and CI enforce, and only if you enable them. Treat each rule in these skills as advice until the matching script runs in your workflow and the hook is wired.
 

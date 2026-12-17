@@ -28,6 +28,12 @@ The names above are fictional. A change to a tool or to its use is a new row, no
 - The written instructions users work under (what may be given to a tool, what must be checked, who releases).
 - The Commission's questions and answers discuss what record to keep; read them and Article 4.
 
+Keep it as a register too. The first call creates the file with its columns; later rows need only `--values`:
+
+```
+python core/scripts/register_append.py ai-training.csv --header "date,recorded_by,users,content,given_by,note" --values "2026-02-01,operator,office staff,core skills briefing,A. Sample,fictional example"
+```
+
 ## Review and release trail
 
 - Which drafts a tool produced, who reviewed them, who released them: the registers of skills `human-release` and `append-only-registers`.

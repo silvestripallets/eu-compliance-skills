@@ -15,12 +15,16 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell|mcp__.*",
+        "matcher": "Bash|PowerShell|mcp__.*|.*([Ss]end|SEND|[Rr]eply|REPLY|[Ff]orward|FORWARD|[Pp]ublish|PUBLISH|post_message).*",
         "hooks": [
           {
             "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/core/scripts/block_send_hook.py\"",
-            "timeout": 10
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/core/scripts/block_send_hook.py"
+            ],
+            "timeout": 10,
+            "onFailure": "block"
           }
         ]
       }
@@ -28,6 +32,7 @@
   }
 }
 ```
+`onFailure` requires Claude Code 2.1.295 or later. On an older version, or if it does not accept "args", see hooks/README.md and test that a missing script really blocks.
 Adjust the deny patterns to the names your connectors really use; connector prefixes change when a connector is reconnected, so match on the verb, not the prefix. Draft-creating tools should stay allowed.
 
 ## Test after wiring

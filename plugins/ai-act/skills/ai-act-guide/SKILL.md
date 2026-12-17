@@ -35,7 +35,7 @@ Full list with links, headings and definitions as retrieved: `references/pointer
 | High-risk | Article 6 "Classification rules for high-risk AI systems", Annex III, Article 25 "Responsibilities along the AI value chain", Article 26 "Obligations of deployers of high-risk AI systems" |
 | Penalties and timing | Article 99 "Penalties", Article 113 "Entry into force and application" |
 | Commission guidance | guidelines on the AI system definition, on prohibited practices and on Article 50; questions and answers on AI literacy and on Article 50; the code of practice page on AI-generated content; the AI Act Service Desk. Guidance helps reading; it is not the text of the act |
-| Italy | Law no. 132 of 2025: Art. 11 (use of AI at work) and Art. 20 (national authorities); Legislative Decree no. 152 of 1997, Art. 1-bis, which Art. 11 cites |
+| Italy | Law no. 132 of 2025: Art. 11 (use of AI at work), Art. 13 (intellectual professions) and Art. 20 (national authorities); Legislative Decree no. 152 of 1997, Art. 1-bis, which Art. 11 cites |
 
 Outside the EU or Italy, this guide has no pointers. Which national rules apply where the firm or its staff are is a separate question to read for that country. Other rules can apply to the same use (personal data, employment, secrecy of customer documents); this guide does not cover them.
 
@@ -59,6 +59,17 @@ An inventory of AI tools, the record of AI literacy measures, supplier documents
 ## 4. Confusion points
 
 `references/confusion-questions.md`: where readers disagree, as questions to resolve from the sources.
+
+## If the firm works with the core skills of this repository
+
+The skills set a way of working. They do not say whether a duty applies, and following them does not carry a duty out. Check:
+
+- Release: is it written down who reads and sends each kind of draft?
+- Publication: will any drafted text be published? Read Article 50(4) and section 6.2 of the Commission guidelines on Article 50.
+- Direct contact: can any tool send, reply or chat without a person in between? Read Article 50(1) and section 3 of the same guidelines, including what they say about AI agents.
+- Users: is there a dated record of what each user was told? Read Article 4.
+- People: are the open-items list or the registers used to judge staff? Read Annex III point 4 and Article 25(1) of the act, Art. 11 of Law no. 132 of 2025 and Art. 1-bis of Legislative Decree no. 152 of 1997.
+- A consultant who uses these tools for the firm: read Art. 13 of Law no. 132 of 2025.
 
 ## Rules for the agent using this guide
 

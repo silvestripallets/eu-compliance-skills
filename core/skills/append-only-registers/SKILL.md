@@ -41,6 +41,7 @@ A register is evidence. Evidence is never rewritten; it is extended.
 - Keep one big register for everything, or several registers with the same purpose.
 - Log an invented or assumed event (sent, received, read) without evidence.
 - Rename folders first and "fix the registers later".
+- Use these registers to rate, rank or watch people. Owners and dates are there to finish work. If someone asks for that, stop and put it to a person: it is a different use of the data and of the AI tool, and the law on AI at work and on monitoring workers must be read first.
 
 ## Check
 ```

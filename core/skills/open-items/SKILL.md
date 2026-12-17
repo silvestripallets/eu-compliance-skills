@@ -41,6 +41,7 @@ One list per project. Other files cite the id; they do not copy the state.
 - Report work as done that has no evidence.
 - Ask more than five questions, or ask an open one ("what do you think?") where yes/no will do.
 - Check mail or sources partly and report "no news".
+- Use this list to rate, rank or watch people. Owners and dates are there to finish work. If someone asks for that, stop and put it to a person: it is a different use of the data and of the AI tool, and the law on AI at work and on monitoring workers must be read first.
 
 ## Check
 ```

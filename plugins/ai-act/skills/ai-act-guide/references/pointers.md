@@ -33,5 +33,8 @@ Article headings and definitions (for 'AI system', only the start of the definit
 | Art. 11 | Disposizioni sull'uso dell'intelligenza artificiale in materia di lavoro | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132~art11 |
 | Art. 20 | Autorità nazionali per l'intelligenza artificiale | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132~art20 |
 | Art. 1-bis | (Ulteriori obblighi informativi nel caso di utilizzo di sistemi decisionali o di monitoraggio automatizzati) | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1997-05-26;152~art1bis |
+| table of contents, section 3 | Article 50(1) AI Act: Transparency for Interactive AI systems | https://ec.europa.eu/newsroom/dae/redirection/document/131215 |
+| table of contents, section 6.2.1 | Text published with the purpose of informing the public on matters of public interest | https://ec.europa.eu/newsroom/dae/redirection/document/131215 |
+| Art. 13 | Disposizioni in materia di professioni intellettuali | https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132~art13 |
 
 Dates and scope: read the official texts (EUR-Lex, Normattiva) and the Official Journal; this repo does not state them.
