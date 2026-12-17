@@ -234,7 +234,7 @@ def test_expiry_cannot_exceed_90_days(tmp_path):
 def test_a_row_written_by_hand_with_a_bad_hash_fails(tmp_path, approved):
     f, reg, _ = approved
     text = reg.read_text(encoding="utf-8")
-    reg.write_text(text.replace(APPROVER, "Mallory Example"), encoding="utf-8", newline="")
+    reg.write_bytes(text.replace(APPROVER, "Mallory Example").encode("utf-8"))
     assert "VOICE_REGISTER" in codes(check(f, reg))
 
 
@@ -269,7 +269,7 @@ def test_head_of_a_removed_tail_row_fails(tmp_path):
     approve(f, reg, lang="it")
     _, head2 = approve(f, reg, lang="en", name=s.SECOND_APPROVER)
     lines = reg.read_text(encoding="utf-8").splitlines(keepends=True)
-    reg.write_text("".join(lines[:-1]), encoding="utf-8", newline="")
+    reg.write_bytes("".join(lines[:-1]).encode("utf-8"))
     res = check(f, reg, lang="it", expect_head=head2, allow_unchecked_head=False)
     assert "VOICE_HEAD" in codes(res)
 
@@ -383,7 +383,7 @@ def test_approve_refuses_a_changed_line_1_and_leaves_the_file_untouched(tmp_path
 
 def test_approve_refuses_to_append_to_a_broken_chain(tmp_path, approved):
     f, reg, _ = approved
-    reg.write_text(reg.read_text(encoding="utf-8").replace(APPROVER, "Mallory Example"), encoding="utf-8", newline="")
+    reg.write_bytes(reg.read_text(encoding="utf-8").replace(APPROVER, "Mallory Example").encode("utf-8"))
     res, head = approve(f, reg)
     assert "VOICE_REGISTER" in codes(res) and head is None
 

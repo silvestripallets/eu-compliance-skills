@@ -85,7 +85,7 @@ def test_profile_shape_shown_in_the_intake_skill_passes_the_profile_check(tmp_pa
     shapes = [b for b in _fenced_blocks(skill) if "\nproducts:" in "\n" + b or b.startswith("company")]
     assert len(shapes) == 1, "expected one profile.yaml example in the skill"
     p = tmp_path / "profile.yaml"
-    p.write_text(shapes[0], encoding="utf-8", newline="")
+    p.write_bytes(shapes[0].encode("utf-8"))
     r = run("profile_check.py", p)
     assert r.returncode == 0, r.stdout + r.stderr
 

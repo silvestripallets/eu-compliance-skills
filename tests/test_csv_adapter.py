@@ -280,7 +280,7 @@ def _mapping_and_export(tmp_path):
     w = csv.writer(buf, delimiter=";", lineterminator="\n")
     w.writerow(HEADER)
     w.writerows(ROWS)
-    exp.write_text(buf.getvalue(), encoding="utf-8", newline="")
+    exp.write_bytes(buf.getvalue().encode("utf-8"))
     return mp, exp
 
 

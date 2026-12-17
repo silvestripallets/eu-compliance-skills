@@ -76,6 +76,6 @@ def test_a_changed_excerpt_is_caught(tmp_path):
     w.writeheader()
     w.writerows(rows)
     bad = tmp_path / "sources.csv"
-    bad.write_text(buf.getvalue(), encoding="utf-8", newline="")
+    bad.write_bytes(buf.getvalue().encode("utf-8"))
     results, _states = fc.analyze_text(fc.load_facts_file(str(bad)), date(2026, 1, 1))
     assert "FACTS_HASH_MISMATCH" in {r.code for r in results if r.level == "FAIL"}
