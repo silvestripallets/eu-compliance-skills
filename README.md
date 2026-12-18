@@ -1,12 +1,38 @@
-# eu-compliance-skills
+# eu-compliance-skills: agent skills for EU compliance files
 
-Skills and small scripts that give an AI agent a method for running an EU compliance file: every fact has a source, claims expire, drafts are checked before anyone calls them ready, and a person releases whatever leaves the company. It starts with packaging (PPWR), deforestation due diligence (EUDR), wood packaging marking (ISPM 15 / FITOK) and Italian packaging EPR and the CONAI contribution. A fifth guide covers the EU AI Act, for a firm that uses AI tools for this or any other work.
+Agent skills (`SKILL.md`) and small Python scripts for an AI agent that works on EU compliance files: packaging (PPWR), deforestation due diligence (EUDR), wood packaging marking (ISPM 15 / FITOK), Italian packaging EPR and the CONAI contribution, and the EU AI Act. They install in Claude Code and can be copied into other agents that read `SKILL.md` files. Not legal advice.
 
-Italian version: [README.it.md](README.it.md). Version 0.1.0, not yet tagged. Not legal advice.
+The skills give the agent a method: every fact has a source, claims expire, drafts are checked before anyone calls them ready, and a person releases whatever leaves the company.
 
-## Who it is for
+[Italiano](README.it.md) | [Install](#install) | [What is in it](#what-is-in-it) | [FAQ](#faq) | [Limits](docs/LIMITS.md)
 
-Manufacturers and primary-sector firms in Italy and the EU that already use an AI agent (Claude Code or a similar tool) for compliance paperwork: supplier declarations, customer questionnaires, technical files, registers. Someone in the firm owns the file and signs off. The repo gives that person's agent a fixed way of working, so that mistakes already known are easier to catch.
+Version 0.1.0, not yet tagged.
+
+## What it is for, and who it is for
+
+It is for manufacturers and primary-sector firms in Italy and the EU that already use an AI agent (Claude Code or a similar tool) for compliance paperwork. Someone in the firm owns the file and signs off. The repository gives that person's agent a fixed way of working, so that mistakes already known are easier to catch.
+
+Typical tasks:
+
+- answer a customer's product questionnaire
+- ask suppliers for declarations and evidence
+- start a technical file for a product family
+- keep registers, counterparty dossiers and a list of open items
+- check a draft before it leaves the company
+- find where to read in a regulation, and what to ask before concluding anything
+
+## What is in it
+
+| Plugin | Subject | Where the guide points | What the agent gets |
+|---|---|---|---|
+| `core` | the method, for any subject | no act of its own | eleven skills: fact states, reading the source first, draft gate, human release, append-only registers, locked texts, counterparty dossiers, open items, profile intake, what to ask and of whom, technical files by product family |
+| `ppwr` | packaging | Regulation (EU) 2025/40 | article pointers, operator questions, evidence checklists |
+| `eudr` | deforestation due diligence | Regulation (EU) 2023/1115 | article and annex pointers, operator questions, evidence checklists |
+| `ispm15-fitok` | marking of wood packaging | ISPM 15, Regulation (EU) 2016/2031, Implementing Regulation (EU) 2019/2072, the Italian FITOK regime | pointers, operator questions, evidence checklists |
+| `epr-conai` | Italian packaging EPR and the CONAI contribution | Legislative Decree 152/2006, CONAI pages, the PPWR producer register articles | pointers, operator questions, evidence checklists |
+| `ai-act` | a firm that uses AI tools | Regulation (EU) 2024/1689 and the related Italian provisions | pointers, operator questions, evidence checklists |
+
+The scripts in `core/scripts/` need Python 3.9 or later and the standard library only. They check facts and their expiry, check drafts, keep hash-chained registers, lock fixed texts, build dossiers, check the open-items list and the company profile, convert a CSV export, fill HTML templates and block send-like tool calls.
 
 ## What it is not
 
@@ -20,7 +46,73 @@ Manufacturers and primary-sector firms in Italy and the EU that already use an A
 
 This is free material, given as it is. Its text and code were written with an AI agent. The authors do not warrant that it is correct, complete, current or fit for your case. The pointers were collected by an AI agent and no person has verified them. Before you rely on anything, a person in your firm reads the official text and decides. To the extent the law allows, the authors are not liable for loss arising from the use of this repository. This does not limit liability for wilful misconduct or gross negligence, or any other liability that the law does not allow to be excluded.
 
-## Failure modes it targets
+## Install
+
+### Claude Code
+
+Inside a Claude Code session:
+
+```
+/plugin marketplace add silvestripallets/eu-compliance-skills
+/plugin install core@eu-compliance-skills
+```
+
+Or from a terminal:
+
+```
+claude plugin marketplace add silvestripallets/eu-compliance-skills
+claude plugin install core@eu-compliance-skills
+```
+
+Add a regime guide when you need one: `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai` or `ai-act`, for example `/plugin install ppwr@eu-compliance-skills`.
+
+The skills call the scripts by the path `core/scripts/...`. Clone this repository, or copy `core/scripts/` into your project, so those commands resolve. The hook needs one more step: [hooks/README.md](hooks/README.md).
+
+### Codex and other agents, with the skills CLI
+
+[`skills`](https://github.com/vercel-labs/skills) is a third-party command-line tool that needs Node.js; it is not part of this repository. The first command lists the skills it finds here. The second copies all of them for Codex into `.agents/skills/` in the current folder and writes `skills-lock.json`:
+
+```
+npx skills add silvestripallets/eu-compliance-skills --list
+npx skills add silvestripallets/eu-compliance-skills --skill "*" --agent codex --copy --yes
+```
+
+It copies the skills, not the scripts. Clone the repository or copy `core/scripts/` as well.
+
+The CLI sends anonymous usage telemetry. Its README says that setting `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` turns it off.
+
+### Other agents, by hand
+
+Copy the folders in `core/skills/` into your agent's skills folder, keeping the folder names, and copy `core/scripts/` next to your project. If the agent does not load skills by itself, add a pointer to your own `AGENTS.md` (or the tool's equivalent):
+
+```
+Method skills are in core/skills/<name>/SKILL.md. Before drafting, reporting or declaring anything,
+read fact-states, source-first, draft-gate and human-release. Run the scripts named in each skill.
+```
+
+The `AGENTS.md` in this repository is for people who work on the repo, not for your project. More detail, with Windows and Linux notes: [docs/INSTALL.md](docs/INSTALL.md).
+
+## Quick start
+
+Python 3.9 or later, standard library only. From the repository root:
+
+```
+python core/scripts/facts_check.py examples/synthetic/facts.sample.csv --today 2026-12-12
+python core/scripts/draft_gate.py examples/synthetic/draft.good.txt --config examples/synthetic/gate.yaml --facts examples/synthetic/facts.sample.csv --today 2026-12-12
+python core/scripts/draft_gate.py examples/synthetic/draft.bad.txt --config examples/synthetic/gate.yaml --facts examples/synthetic/facts.sample.csv --attachments examples/synthetic --today 2026-12-12
+```
+
+The first two exit with 0. The third lists 22 failures, ends with a summary line and exits with 1, which is what a bad draft should do. Every script has `--help` and `--selftest`; the self-test plants defects and exits 0 only if each one is caught.
+
+Without `--today` the scripts use the current date, and the sample facts will expire in 2027.
+
+### On your own file
+
+The commands above run on fictional data. For your own file, start your agent in your project and ask it to run the `profile-intake` skill. It first asks what reached your desk (a customer request, a letter from an authority, your own audit), then seven short questions, and writes `profile.yaml`, which `profile_check.py` checks. The skills never send, sign or publish anything.
+
+Skills do not rewrite themselves. If you correct the agent, it can draft a note for the "Skill feedback" form, and a person decides whether to open it. See [core/skills/README.md](core/skills/README.md).
+
+## Errors it is built to catch
 
 The first three examples run on the fictional data in `examples/synthetic/`. The last two use a tool name and a throwaway register, shown below. The dates are pinned with `--today` so the output is the same when you run it.
 
@@ -72,50 +164,6 @@ FAIL HASH row 1: row_hash does not match the row content (row was edited)
 ```
 
 The last line is what the check prints after the edit. Before the edit it prints `PASS CHAIN 2 rows` and the head hash.
-
-## Install
-
-### Claude Code
-
-```
-/plugin marketplace add silvestripallets/eu-compliance-skills
-/plugin install core@eu-compliance-skills
-```
-
-Add a regime guide when you need one: `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai` or `ai-act`, for example `/plugin install ppwr@eu-compliance-skills`.
-
-The skills call the scripts by the path `core/scripts/...`. Clone this repository, or copy `core/scripts/` into your project, so those commands resolve. The hook needs one more step: [hooks/README.md](hooks/README.md).
-
-### Other agents
-
-Copy the folders in `core/skills/` into your agent's skills folder, keeping the folder names, and copy `core/scripts/` next to your project. If the agent does not load skills by itself, add a pointer to your own `AGENTS.md` (or the tool's equivalent):
-
-```
-Method skills are in core/skills/<name>/SKILL.md. Before drafting, reporting or declaring anything,
-read fact-states, source-first, draft-gate and human-release. Run the scripts named in each skill.
-```
-
-The `AGENTS.md` in this repository is for people who work on the repo, not for your project. More detail, with Windows and Linux notes: [docs/INSTALL.md](docs/INSTALL.md).
-
-## Quick start
-
-Python 3.9 or later, standard library only. From the repository root:
-
-```
-python core/scripts/facts_check.py examples/synthetic/facts.sample.csv --today 2026-12-12
-python core/scripts/draft_gate.py examples/synthetic/draft.good.txt --config examples/synthetic/gate.yaml --facts examples/synthetic/facts.sample.csv --today 2026-12-12
-python core/scripts/draft_gate.py examples/synthetic/draft.bad.txt --config examples/synthetic/gate.yaml --facts examples/synthetic/facts.sample.csv --attachments examples/synthetic --today 2026-12-12
-```
-
-The first two exit with 0. The third lists 22 failures, ends with a summary line and exits with 1, which is what a bad draft should do. Every script has `--help` and `--selftest`; the self-test plants defects and exits 0 only if each one is caught.
-
-Without `--today` the scripts use the current date, and the sample facts will expire in 2027.
-
-### On your own file
-
-The commands above run on fictional data. For your own file, start your agent in your project and ask it to run the `profile-intake` skill. It first asks what reached your desk (a customer request, a letter from an authority, your own audit), then seven short questions, and writes `profile.yaml`, which `profile_check.py` checks. The skills never send, sign or publish anything.
-
-Skills do not rewrite themselves. If you correct the agent, it can draft a note for the "Skill feedback" form, and a person decides whether to open it. See [core/skills/README.md](core/skills/README.md).
 
 ## Four levels of use
 
@@ -171,6 +219,48 @@ Version 0.1.0 is method only: eleven core skills, five regime guides with articl
 
 - v0.2: a pilot with outside companies, and a memo of verified claims before any dated calendar is published. A date, a threshold or a scope statement enters the repo only as a VERIFIED fact with a person's name on it.
 - Later: an MCP server or API, only if there is real demand. 0.1 has none.
+
+## FAQ
+
+### What is an agent skill?
+
+A folder with a `SKILL.md` file: instructions that an AI agent loads when a task matches the description at the top of the file. Here the folders sit under `core/skills/` and `plugins/*/skills/`, and the scripts they call sit under `core/scripts/`.
+
+### Is this legal advice?
+
+No. It is a method and a set of places to read. A lawyer, a consultant or the authority answers legal questions.
+
+### Does it tell me whether PPWR or EUDR applies to my product?
+
+No. The guides list the articles to read, the questions to answer and the evidence to collect. A person reads the official text and reaches the conclusion.
+
+### Has anyone verified the article pointers?
+
+No person has. Every row in the `sources.csv` files is INFERRED: an agent read the page and noted where to look.
+
+### Can the agent send or file something for me?
+
+The skills and scripts send, sign and file nothing. Your agent may have other tools that can. The send-blocking hook for Claude Code refuses tool calls that look like sends, and [hooks/README.md](hooks/README.md) says what it misses.
+
+### Which agents does it work with?
+
+Claude Code installs it as plugins. Other agents that read `SKILL.md` files can use copies of the skill folders. The hook is written for Claude Code. The tests run the scripts; no test measures whether a given agent follows the skills.
+
+### Which countries and languages does it cover?
+
+It is written for firms in Italy and the EU, and its only national pointers are Italian. The skills are in English. The draft gate looks for formulas in English, Italian, German and French, with gaps listed in [docs/LIMITS.md](docs/LIMITS.md).
+
+### Does my data leave my computer?
+
+The scripts open no connection. The agent you use, and its model provider, handle what the agent reads under their own terms; these skills do not change that.
+
+### What does it cost?
+
+Nothing. The code is under Apache-2.0 and the content under CC-BY-4.0. Your agent and its model may have their own price.
+
+### How do I cite it?
+
+Use [CITATION.cff](CITATION.cff), or the "Cite this repository" button that GitHub shows for it.
 
 ## Report a wrong or stale source
 

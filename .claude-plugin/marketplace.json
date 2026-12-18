@@ -10,6 +10,7 @@
     {
       "name": "core",
       "source": "./core",
+      "keywords": ["agent-skills", "eu-compliance", "compliance", "due-diligence", "audit-trail", "technical-file"],
       "description": "Method skills: fact states, source-first reading, draft gate, human release, append-only registers, locked texts, counterparty dossiers, open items.",
       "version": "0.1.0",
       "license": "Apache-2.0"
@@ -17,6 +18,7 @@
     {
       "name": "ppwr",
       "source": "./plugins/ppwr",
+      "keywords": ["ppwr", "packaging", "packaging-compliance", "packaging-waste", "eu-compliance"],
       "description": "Where to read in Regulation (EU) 2025/40 (PPWR): article pointers, operator questions, evidence checklists. No dated legal conclusions.",
       "version": "0.1.0",
       "license": "Apache-2.0"
@@ -24,6 +26,7 @@
     {
       "name": "eudr",
       "source": "./plugins/eudr",
+      "keywords": ["eudr", "deforestation", "due-diligence", "wood", "eu-compliance"],
       "description": "Where to read in Regulation (EU) 2023/1115 (EUDR): article pointers, operator questions, evidence checklists. No dated legal conclusions.",
       "version": "0.1.0",
       "license": "Apache-2.0"
@@ -31,6 +34,7 @@
     {
       "name": "ispm15-fitok",
       "source": "./plugins/ispm15-fitok",
+      "keywords": ["ispm15", "fitok", "wood-packaging", "pallets", "phytosanitary"],
       "description": "Where to read on ISPM 15 wood packaging marking and the Italian FITOK regime: pointers, operator questions, evidence checklists.",
       "version": "0.1.0",
       "license": "Apache-2.0"
@@ -38,6 +42,7 @@
     {
       "name": "epr-conai",
       "source": "./plugins/epr-conai",
+      "keywords": ["epr", "conai", "packaging", "extended-producer-responsibility", "italy"],
       "description": "Where to read on Italian packaging EPR and the CONAI contribution: pointers, operator questions, evidence checklists.",
       "version": "0.1.0",
       "license": "Apache-2.0"
@@ -45,6 +50,7 @@
     {
       "name": "ai-act",
       "source": "./plugins/ai-act",
+      "keywords": ["ai-act", "eu-ai-act", "ai-literacy", "eu-compliance"],
       "description": "Where to read in Regulation (EU) 2024/1689 (AI Act) for a firm that uses AI tools: pointers, operator questions, evidence checklists. No dated legal conclusions.",
       "version": "0.1.0",
       "license": "Apache-2.0"

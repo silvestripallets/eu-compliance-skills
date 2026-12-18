@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it with these details."
+title: "eu-compliance-skills: agent skills for EU compliance files"
+type: software
+authors:
+  - name: "eu-compliance-skills contributors"
+version: "0.1.0"
+repository-code: "https://github.com/silvestripallets/eu-compliance-skills"
+url: "https://github.com/silvestripallets/eu-compliance-skills"
+abstract: >-
+  Agent skills (SKILL.md) and Python scripts that give an AI agent a method for running an EU
+  compliance file: packaging (PPWR), deforestation due diligence (EUDR), wood packaging marking
+  (ISPM 15 / FITOK), Italian packaging EPR and the CONAI contribution, and the EU AI Act. Not
+  legal advice. Code is under Apache-2.0 and content under CC-BY-4.0; the file LICENSES.md says
+  which path is which.
+keywords:
+  - agent skills
+  - Claude Code
+  - EU compliance
+  - PPWR
+  - EUDR
+  - ISPM 15
+  - FITOK
+  - packaging EPR
+  - CONAI
+  - EU AI Act

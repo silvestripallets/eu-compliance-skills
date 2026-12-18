@@ -13,6 +13,7 @@ Prepared as version 0.1.0, dated 2026-12-17. Not yet tagged. When the tag is cre
 - Five regime guides as plugins, method only and without dated legal conclusions: `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai`, `ai-act` (the EU AI Act, for a firm that uses AI tools). Each has article pointers, operator questions, evidence checklists and a `sources.csv` in which every row is INFERRED.
 - Presets (`wood-pallet`, `_skeleton`), the profile questionnaire and schema, and one CSV adapter example.
 - Fictional example data in `examples/synthetic/`.
+- `CITATION.cff`, plugin keywords and repository links, and README sections on what the repository is for, what is in each plugin, how to install it and frequent questions.
 - Tests (pytest) with must-fail cases for every gate, a privacy scan, and CI for Linux and Windows on Python 3.9 and 3.13, plus gitleaks and a weekly freshness job.
 - Claude Code marketplace manifest with the plugins `core`, `ppwr`, `eudr`, `ispm15-fitok`, `epr-conai`, `ai-act`.
 - Project documents: README (English and Italian), licences (Apache-2.0 for code, CC-BY-4.0 for content), CONTRIBUTING, SECURITY, AGENTS, and `docs/` pages on limits, installation and validation.
