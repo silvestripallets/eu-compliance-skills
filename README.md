@@ -6,7 +6,7 @@ The skills give the agent a method: every fact has a source, claims expire, draf
 
 [Italiano](README.it.md) | [Install](#install) | [What is in it](#what-is-in-it) | [FAQ](#faq) | [Limits](docs/LIMITS.md)
 
-Version 0.1.0, not yet tagged.
+Version 0.1.0. See the [changelog](CHANGELOG.md).
 
 ## What it is for, and who it is for
 

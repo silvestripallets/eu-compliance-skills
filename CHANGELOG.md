@@ -4,7 +4,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
-Prepared as version 0.1.0, dated 2026-12-17. Not yet tagged. When the tag is created, rename this heading to `[0.1.0] - 2026-12-17` and start a new `[Unreleased]` section.
+## [0.1.0] - 2026-12-18
 
 ### Added
 

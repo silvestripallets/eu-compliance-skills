@@ -6,7 +6,7 @@ Le skill danno all'agente un metodo: ogni fatto ha una fonte, le affermazioni sc
 
 [English](README.md) | [Installazione](#installazione) | [Che cosa contiene](#che-cosa-contiene) | [Domande frequenti](#domande-frequenti) | [Limiti](docs/LIMITS.md)
 
-Versione 0.1.0, non ancora taggata.
+Versione 0.1.0. Vedi il [changelog](CHANGELOG.md) (in inglese).
 
 ## A che cosa serve e a chi
 
